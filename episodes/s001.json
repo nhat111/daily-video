@@ -1,6 +1,6 @@
 {
   "id": "s001",
-  "status": "kich-ban",
+  "status": "da-duyet-kich-ban",
   "format": "short",
   "title_working": "Keng!",
   "logline": "Pip phát hiện gõ gáy vào bát inox kêu 'keng' sướng tê người, gõ mạnh dần cho tới cú 'cắc', dán băng giả vờ không sao, rồi vẫn không nhịn được mà gõ thử thêm một cái thật khẽ.",
@@ -477,6 +477,6 @@
       ]
     },
     "kiem_tra_hinh": null,
-    "nguoi_dung": null
+    "nguoi_dung": "duyệt kịch bản"
   }
 }

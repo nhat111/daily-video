@@ -13,6 +13,8 @@
 - Trứng gà trắng ngà `#FFF8EC`, cao ~260px trong khung dọc, chân là hai nét ngắn khi đi, không có tay (dùng thân để đẩy, lăn, nảy).
 - Tính cách: tò mò, lạc quan quá mức, luôn muốn làm việc to tát hơn sức mình.
 - Điểm yếu cố định: dễ vỡ. Mọi tập đều có nguy cơ nứt. Nứt nhẹ thì dán băng cá nhân (miếng băng xuất hiện ở tập sau như dấu vết).
+- Dấu hiệu nhận dạng (từ s001): miếng băng cá nhân màu cam `#E8935A`, gạc trắng ở giữa, viền 8px, dán cố định ở sau gáy, chỉ ló một góc khi nhìn chính diện.
+- Dán băng là vết nứt khép lại ngay (logic cao su hoạt hình); phần nứt chỉ còn dưới băng.
 - Biểu cảm chính: tò mò, hớn hở, hoảng, "giả vờ không sao", chết lặng.
 
 ### Chảo Gang – cái chảo (đối thủ / ông chú khó tính)

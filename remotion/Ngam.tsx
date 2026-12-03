@@ -248,83 +248,96 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
     <AbsoluteFill style={{ backgroundColor: "#FFF4DE" }}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
-          <clipPath id="ng-cua"><rect x={70} y={620} width={370} height={280} rx={14} /></clipPath>
+          <clipPath id="ng-cua"><rect x={600} y={560} width={420} height={320} /></clipPath>
           <clipPath id="ng-bon"><rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} /></clipPath>
         </defs>
         <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 1250) scale(1.1) translate(-540 -1250)`}>
-          {/* tường + gạch */}
-          <rect x={-200} y={-200} width={1480} height={2400} fill="#FDE6C9" />
-          <rect x={-200} y={960} width={1480} height={560} fill="#BFE8D6" />
+          {/* tường kem + gạch ốp be (subway) */}
+          <rect x={-200} y={-200} width={1480} height={2400} fill="#F2E6D2" />
+          <rect x={-200} y={960} width={1480} height={560} fill="#EBDCC4" />
           {Array.from({ length: 6 }).map((_, r) => (
             <g key={r}>
-              <line x1={-200} x2={1280} y1={960 + r * 90} y2={960 + r * 90} stroke="#9FD3BE" strokeWidth={6} />
-              {Array.from({ length: 13 }).map((_, c) => (
-                <line key={c} x1={c * 120 + (r % 2 ? 60 : 0)} x2={c * 120 + (r % 2 ? 60 : 0)} y1={960 + r * 90} y2={1050 + r * 90} stroke="#9FD3BE" strokeWidth={6} />
+              <line x1={-200} x2={1280} y1={960 + r * 70} y2={960 + r * 70} stroke="#DCCAAE" strokeWidth={5} />
+              {Array.from({ length: 10 }).map((_, c) => (
+                <line key={c} x1={c * 160 + (r % 2 ? 80 : 0) - 80} x2={c * 160 + (r % 2 ? 80 : 0) - 80} y1={960 + r * 70} y2={1030 + r * 70} stroke="#DCCAAE" strokeWidth={5} />
               ))}
             </g>
           ))}
-          <line x1={-200} x2={1280} y1={960} y2={960} />
 
-          {/* cửa sổ (dời sang phải, tránh vòi) */}
-          <g transform="translate(570 -90)">
-            <rect x={70} y={620} width={370} height={280} rx={14} fill={sky} />
+          {/* cửa sổ lớn khung đen, cây xanh phía sau (ngoài trời đổi theo thời gian) */}
+          <g>
+            <rect x={600} y={560} width={420} height={320} fill={sky} />
             <g clipPath="url(#ng-cua)">
               {(1 - nightK) > 0.05 && (
-                <circle cx={sunX} cy={sunY} r={40} fill="#FFE27A" opacity={1 - nightK} />
+                <circle cx={sunX + 280} cy={sunY - 120} r={44} fill="#FFE9A0" opacity={(1 - nightK) * 0.9} />
               )}
               {nightK > 0.05 && (
                 <g opacity={nightK}>
-                  <circle cx={340} cy={700} r={36} fill="#FFF3C0" />
-                  <circle cx={354} cy={692} r={30} fill="#2A3262" />
-                  {[[140, 690], [220, 740], [290, 660], [180, 820], [380, 800]].map(([x, y], i) => (
+                  <circle cx={900} cy={650} r={36} fill="#FFF3C0" />
+                  <circle cx={914} cy={642} r={30} fill="#2A3262" />
+                  {[[660, 620], [740, 700], [820, 600], [960, 720], [700, 780]].map(([x, y], i) => (
                     <circle key={i} cx={x} cy={y + Math.sin(t * 3 + i) * 2} r={4} fill="#FFF" />
                   ))}
                 </g>
               )}
+              {/* tán cây */}
+              {[[640, 830, 90], [740, 850, 100], [860, 820, 95], [960, 850, 90], [690, 760, 70], [900, 760, 75], [800, 780, 70]].map(([x, y, r], i) => (
+                <circle key={i} cx={x + Math.sin(t * 0.8 + i) * 3} cy={y} r={r} fill={colorAt([[0, i % 2 ? "#79AE63" : "#8CBF73"], [3.7, i % 2 ? "#79AE63" : "#8CBF73"], [4.1, "#1F3A3A"], [5.6, "#1F3A3A"], [6.0, "#A5B86A"], [7.6, "#A5B86A"], [8.0, i % 2 ? "#79AE63" : "#8CBF73"]], t)} />
+              ))}
             </g>
-            <rect x={243} y={620} width={14} height={280} fill="#FFFDF6" />
-            <rect x={70} y={750} width={370} height={14} fill="#FFFDF6" />
-            <rect x={50} y={896} width={410} height={22} rx={9} fill="#FFFDF6" />
+            <rect x={600} y={560} width={420} height={14} fill="#33372F" />
+            <rect x={600} y={866} width={420} height={14} fill="#33372F" />
+            <rect x={600} y={560} width={14} height={320} fill="#33372F" />
+            <rect x={1006} y={560} width={14} height={320} fill="#33372F" />
+            <rect x={580} y={880} width={460} height={30} rx={8} fill="#F8F0E2" />
+            <rect x={580} y={904} width={460} height={8} fill="#E3D5BC" />
           </g>
 
           {/* đồng hồ đếm ngược */}
-          <g transform={`translate(-600 0) translate(840 690) scale(${timerPop}) translate(-840 -690)`}>
+          <g transform={`translate(-610 0) translate(840 690) scale(${timerPop * 0.85}) translate(-840 -690)`}>
             <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" />
             <rect x={705} y={645} width={270} height={90} rx={12} fill={blink ? "#5A1F1F" : "#1B1B21"} />
             <text x={840} y={716} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={84}
               fill={t >= T_NIGHT && t < T_LAND + 0.1 ? "#FF5A4A" : "#7CFFB2"}>{timerText(t)}</text>
           </g>
 
-          {/* mặt bàn đá hai bên bồn + đồ rửa bát */}
-          <rect x={-200} y={1000} width={350} height={500} fill="#C9946A" />
-          <rect x={-200} y={1000} width={350} height={26} fill="#E2B88E" />
-          <rect x={930} y={1000} width={350} height={500} fill="#C9946A" />
-          <rect x={930} y={1000} width={350} height={26} fill="#E2B88E" />
-          {/* chai nước rửa chén */}
-          <rect x={50} y={880} width={64} height={120} rx={14} fill="#5BC7A5" />
-          <rect x={50} y={880} width={22} height={120} rx={10} fill="#3FA987" />
-          <rect x={72} y={850} width={20} height={34} rx={6} fill="#F2F5F9" />
-          <rect x={72} y={846} width={56} height={12} rx={6} fill="#F2F5F9" />
-          {/* miếng rửa chén */}
-          <rect x={968} y={968} width={96} height={32} rx={8} fill="#F2D24B" />
-          <rect x={968} y={968} width={96} height={12} rx={6} fill="#4FB26A" />
+          {/* mặt bàn đá kem hai bên bồn */}
+          <rect x={-200} y={1000} width={350} height={500} fill="#DCCDB4" />
+          <rect x={-200} y={1000} width={350} height={28} fill="#F6EEDF" />
+          <rect x={930} y={1000} width={350} height={500} fill="#DCCDB4" />
+          <rect x={930} y={1000} width={350} height={28} fill="#F6EEDF" />
+          <path d="M -150 1014 q 60 -6 120 4 M 960 1016 q 80 -8 160 2" fill="none" stroke="#E4D6BE" strokeWidth={4} />
+          {/* chậu cây nhỏ */}
+          <rect x={60} y={940} width={72} height={60} rx={12} fill="#FFFFFF" />
+          <rect x={60} y={940} width={24} height={60} rx={10} fill="#EDE5D6" />
+          {[[-30, -60, -25], [0, -78, 0], [30, -58, 25], [-14, -40, -50], [18, -42, 45]].map(([dx, dy, rot], i) => (
+            <ellipse key={i} cx={96 + dx} cy={940 + dy} rx={13} ry={28} fill={i % 2 ? "#5E9A4A" : "#74B05B"} transform={`rotate(${rot} ${96 + dx} ${940 + dy})`} />
+          ))}
+          {/* chai xà phòng bơm vàng đồng */}
+          <rect x={980} y={900} width={64} height={100} rx={14} fill="#FFFFFF" />
+          <rect x={980} y={900} width={20} height={100} rx={10} fill="#EDE5D6" />
+          <rect x={1004} y={868} width={16} height={36} rx={6} fill="#C9A365" />
+          <rect x={1002} y={862} width={46} height={12} rx={6} fill="#C9A365" />
 
-          {/* vòi rửa bát: đế trên mép bồn, cổ cao, vòi cong, tay gạt bên phải */}
+          {/* vòi vàng đồng cổ ngỗng cao + tay gạt */}
           <g>
-            <rect x={496} y={968} width={88} height={34} rx={10} fill="#8FA2BA" />
-            <rect x={512} y={830} width={56} height={146} rx={14} fill="#B7C4D6" />
-            <rect x={512} y={830} width={20} height={146} rx={10} fill="#DDE6F0" />
-            <path d="M 540 850 L 540 800 Q 540 760 500 760 L 450 760 Q 410 760 410 800 L 410 905" fill="none" stroke="#B7C4D6" strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 540 850 L 540 800 Q 540 760 500 760 L 450 760 Q 410 760 410 800 L 410 905" fill="none" stroke="#DDE6F0" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" transform="translate(-10 -8)" />
-            <rect x={388} y={900} width={44} height={26} rx={8} fill="#8FA2BA" />
-            <line x1={566} y1={880} x2={654} y2={840} stroke="#8FA2BA" strokeWidth={22} strokeLinecap="round" />
-            <circle cx={656} cy={839} r={15} fill="#B7C4D6" />
-            {dripOn && <path d={`M 410 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" />}
+            <rect x={496} y={968} width={88} height={34} rx={10} fill="#9C7B45" />
+            <rect x={512} y={830} width={56} height={146} rx={14} fill="#C9A365" />
+            <rect x={512} y={830} width={18} height={146} rx={9} fill="#E6C98F" />
+            <path d="M 540 850 L 540 780 Q 540 700 470 700 Q 400 700 400 780 L 400 905" fill="none" stroke="#C9A365" strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 540 850 L 540 780 Q 540 700 470 700 Q 400 700 400 780 L 400 905" fill="none" stroke="#E6C98F" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" transform="translate(-9 -6)" />
+            <rect x={380} y={900} width={40} height={24} rx={8} fill="#9C7B45" />
+            <line x1={566} y1={886} x2={652} y2={826} stroke="#9C7B45" strokeWidth={20} strokeLinecap="round" />
+            <circle cx={654} cy={824} r={14} fill="#C9A365" />
+            {dripOn && <path d={`M 400 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" />}
           </g>
 
-          {/* bồn inox */}
-          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#9FB1C8" />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#D3DEEC" />
+          {/* bồn đá/sứ kem lõm xuống mặt bàn */}
+          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#E8DCC8" />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#E7DAC3" />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={46} rx={20} fill="#E8DCC8" opacity={0.7} />
+          <circle cx={540} cy={BY1 - 22} r={26} fill="#C9A365" />
+          <circle cx={540} cy={BY1 - 22} r={16} fill="#9C7B45" />
 
           <g clipPath="url(#ng-bon)">
             {/* tảo mọc dưới đáy */}
@@ -394,13 +407,13 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
             return <circle key={i} cx={x} cy={y} r={9 - tau * 6} fill="#9BD6F0" />;
           })}
 
-          {/* tủ dưới bồn */}
-          <rect x={-200} y={1500} width={1480} height={500} fill="#D9A066" />
-          <line x1={-200} x2={1280} y1={1500} y2={1500} />
-          <rect x={150} y={1500} width={780} height={420} fill="#E8B77F" />
-          <line x1={540} x2={540} y1={1500} y2={1920} />
-          <rect x={500} y={1560} width={14} height={90} rx={6} fill="#9FB1C8" />
-          <rect x={566} y={1560} width={14} height={90} rx={6} fill="#9FB1C8" />
+          {/* tủ xanh xám dưới bồn, tay nắm vàng đồng */}
+          <rect x={-200} y={1500} width={1480} height={500} fill="#8FA38C" />
+          <rect x={-200} y={1500} width={1480} height={26} fill="#DCCDB4" />
+          <rect x={150} y={1526} width={780} height={394} fill="#9DB09A" />
+          <line x1={540} x2={540} y1={1526} y2={1920} stroke="#7A8D78" strokeWidth={8} />
+          <rect x={500} y={1580} width={12} height={110} rx={6} fill="#C9A365" />
+          <rect x={568} y={1580} width={12} height={110} rx={6} fill="#C9A365" />
 
           {/* đêm: phủ tối nhẹ toàn cảnh */}
           <rect x={-200} y={-200} width={1480} height={2400} fill="#1B2050" opacity={dayAmbient} />

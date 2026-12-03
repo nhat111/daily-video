@@ -1,0 +1,264 @@
+{
+  "id": "s004",
+  "status": "kich-ban",
+  "format": "short",
+  "title_working": "Midnight Noodles",
+  "logline": "1 giờ sáng, gói mì một mình. Mỗi lần mở tủ lạnh, nó thêm một thứ: trứng, xúc xích, phô mai, kim chi... cuối cùng tô mì thành tiệc buffet, còn gói mì ngơ ngác ở giữa.",
+  "co_che_hai": [
+    "leo-thang",
+    "phong-dai",
+    "hau-qua"
+  ],
+  "hook_frame": "Bếp tối, chỉ có đèn tủ lạnh và đồng hồ 1:00 AM; một nồi nhỏ và gói mì có mặt buồn ngủ trong đó, nước đang sôi.",
+  "duration_s": 15,
+  "loop": true,
+  "cast": [
+    "goi-mi",
+    "noi"
+  ],
+  "bg": "bep-dem",
+  "muon_gi": "Gói mì muốn một bữa nhẹ nhàng.",
+  "nguoi_xem_thay_minh": "Ai cũng từng nấu 'một gói mì' rồi thêm đủ thứ.",
+  "beats": [
+    {
+      "t": 0.0,
+      "dur": 2.5,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "buon-ngu",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "noi"
+      ],
+      "fx": [
+        "hoi-nong"
+      ],
+      "sfx": [
+        "noi-sui"
+      ],
+      "camera": "tinh",
+      "note": "Bếp đêm, đèn tủ lạnh hắt xanh. Nồi nước sôi, gói mì buồn ngủ chờ. Đồng hồ 1:00 AM."
+    },
+    {
+      "t": 2.5,
+      "dur": 1.8,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "vui",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "noi",
+        "trung"
+      ],
+      "fx": [
+        "bat-len"
+      ],
+      "sfx": [
+        "pop",
+        "voice-mi-oa"
+      ],
+      "camera": "tinh",
+      "note": "Trứng rơi vào nồi. Chữ dập: + EGG. Mì mỉm cười."
+    },
+    {
+      "t": 4.3,
+      "dur": 1.8,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "hao-hung",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "noi",
+        "trung",
+        "xuc-xich"
+      ],
+      "fx": [
+        "bat-len"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "camera": "tinh",
+      "note": "Xúc xích nhảy vào. Chữ dập: + SAUSAGE. Mì mở to mắt."
+    },
+    {
+      "t": 6.1,
+      "dur": 1.8,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "lo-lang",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "noi",
+        "trung",
+        "xuc-xich",
+        "pho-mai"
+      ],
+      "fx": [
+        "bat-len"
+      ],
+      "sfx": [
+        "pop",
+        "meme-boom"
+      ],
+      "camera": "tinh",
+      "note": "Phô mai, kim chi, giăm bông cùng bay vào. Chữ dập: + CHEESE + KIMCHI + HAM. Nồi bắt đầu đầy."
+    },
+    {
+      "t": 7.9,
+      "dur": 2.4,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "hoang",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "noi",
+        "trung",
+        "xuc-xich",
+        "pho-mai",
+        "kim-chi"
+      ],
+      "fx": [
+        "tran-noi",
+        "rung-camera"
+      ],
+      "sfx": [
+        "tran-noi",
+        "voice-mi-oa"
+      ],
+      "camera": "tinh",
+      "note": "Nước tràn, đồ chất cao hơn nồi. Gói mì chỉ còn thấy mắt. Zoom giật vào."
+    },
+    {
+      "t": 10.3,
+      "dur": 2.5,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "chet-lang",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "ban-tiec",
+        "nen"
+      ],
+      "fx": [
+        "lap-lanh"
+      ],
+      "sfx": [
+        "meme-bruh",
+        "tiktak"
+      ],
+      "camera": "cat-rong",
+      "note": "Cắt xa: nồi thành bàn tiệc, có nến, đồng hồ 1:07 AM. Gói mì bé xíu giữa bàn, nhìn thẳng camera."
+    },
+    {
+      "t": 12.8,
+      "dur": 2.2,
+      "who": "goi-mi",
+      "action": "dien",
+      "expr": "binh-than",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "ban-tiec"
+      ],
+      "fx": [],
+      "sfx": [
+        "meme-rimshot"
+      ],
+      "camera": "tinh",
+      "note": "Mì thở dài, đồng hồ nhảy 1:08. Chữ dập: IT'S A BUFFET NOW."
+    }
+  ],
+  "memes": [
+    {
+      "t": 2.5,
+      "type": "stamp",
+      "text": "+ EGG",
+      "dur": 1.2,
+      "y": 1500
+    },
+    {
+      "t": 4.3,
+      "type": "stamp",
+      "text": "+ SAUSAGE",
+      "dur": 1.2,
+      "y": 1500
+    },
+    {
+      "t": 6.1,
+      "type": "stamp",
+      "text": "+ CHEESE + KIMCHI",
+      "dur": 1.4,
+      "y": 1500
+    },
+    {
+      "t": 6.1,
+      "type": "shake",
+      "amp": 14,
+      "dur": 0.4
+    },
+    {
+      "t": 7.9,
+      "type": "zoom",
+      "z": 1.3,
+      "dur": 0.5
+    },
+    {
+      "t": 12.8,
+      "type": "stamp",
+      "text": "IT'S A BUFFET NOW",
+      "dur": 2.0,
+      "y": 1500,
+      "color": "#fff"
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "dur": 3.5,
+      "text": "Just one pack of noodles at 1 AM"
+    }
+  ],
+  "punchline": "Một gói mì thành cả bữa tiệc.",
+  "loop_note": "Khung cuối nồi trống sạch, gói mì mới rơi vào: 1:00 AM trở lại.",
+  "can_ve_moi": "Nhân vật Gói Mì (khối mì có mặt); nồi; trứng, xúc xích, phô mai, kim chi, giăm bông (đồ ăn bay vào); bàn tiệc + nến; bg bep-dem; fx bat-len, tran-noi; âm noi-sui, voice-mi-oa.",
+  "review": {
+    "bien_tap_hai": null,
+    "kiem_tra_hinh": null,
+    "nguoi_dung": null
+  }
+}

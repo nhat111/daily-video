@@ -1,0 +1,278 @@
+{
+  "id": "s005",
+  "status": "kich-ban",
+  "format": "short",
+  "title_working": "Flip Like a Pro",
+  "logline": "Cái chảo tự tin hất trứng như đầu bếp. Quả trứng bay lên, quay tròn, đáp xuống... bên cạnh chảo. Chảo nhìn quanh đầy kiêu hãnh, như vừa làm đúng.",
+  "co_che_hai": [
+    "phong-dai",
+    "danh-lua-ky-vong",
+    "phan-ung"
+  ],
+  "hook_frame": "Cái chảo gật gù tự tin, đang vung cán lấy đà, quả trứng ốp nằm trên chảo mắt chăm chú.",
+  "duration_s": 15,
+  "loop": true,
+  "cast": [
+    "trung-op",
+    "chao"
+  ],
+  "bg": "bep-ngay",
+  "muon_gi": "Chảo muốn hất trứng thật ngầu.",
+  "nguoi_xem_thay_minh": "Ai cũng từng tưởng mình làm được rồi hỏng.",
+  "beats": [
+    {
+      "t": 0.0,
+      "dur": 2.0,
+      "who": "chao",
+      "action": "dien",
+      "expr": "tu-tin",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [],
+      "sfx": [
+        "phong-bep-ngay",
+        "voice-chao-hm"
+      ],
+      "camera": "tinh",
+      "note": "Chảo xoay cổ tay khởi động, mắt tự tin, trứng ốp nằm trên chảo hơi lo."
+    },
+    {
+      "t": 2.0,
+      "dur": 1.5,
+      "who": "chao",
+      "action": "dien",
+      "expr": "tap-trung",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "rung-camera"
+      ],
+      "sfx": [
+        "keo-cang"
+      ],
+      "camera": "cat-can-1.8x",
+      "note": "Chảo nhún người lấy đà, mặt nghiêm túc. Cận cảnh trứng nuốt nước bọt."
+    },
+    {
+      "t": 3.5,
+      "dur": 1.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "bay",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "duong-toc-do"
+      ],
+      "sfx": [
+        "whoosh",
+        "voice-trung-oa"
+      ],
+      "camera": "theo-trung",
+      "note": "Hất! Trứng bay vọt lên, xoay tròn, mặt hoảng hốt. Camera đi theo lên."
+    },
+    {
+      "t": 5.0,
+      "dur": 1.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "lo-lung",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "dung-hinh"
+      ],
+      "sfx": [
+        "im-lang"
+      ],
+      "camera": "cat-rong",
+      "note": "Đứng hình: trứng ở đỉnh, lơ lửng giữa không, nhìn xuống. Chữ dập: 3... 2..."
+    },
+    {
+      "t": 6.5,
+      "dur": 1.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "roi",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "duong-toc-do"
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "camera": "theo-trung",
+      "note": "Trứng rơi, quay ngược lại. Chảo ngẩng cao chờ."
+    },
+    {
+      "t": 8.0,
+      "dur": 2.0,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "chet-lang",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "khoi"
+      ],
+      "sfx": [
+        "bom-nuoc",
+        "meme-boom"
+      ],
+      "camera": "tinh",
+      "note": "Trứng đáp xuống mặt bếp bên cạnh chảo, bẹp một cái. Chảo vẫn nhìn lên trời."
+    },
+    {
+      "t": 10.0,
+      "dur": 3.0,
+      "who": "chao",
+      "action": "dien",
+      "expr": "tu-man",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [
+        "lap-lanh"
+      ],
+      "sfx": [
+        "voice-chao-hm",
+        "meme-bruh"
+      ],
+      "camera": "tinh",
+      "note": "Chảo hạ mắt xuống, nhìn quanh, rồi mỉm cười gật đầu tự mãn như làm đúng. Trứng bẹp bên cạnh nhìn thẳng camera."
+    },
+    {
+      "t": 13.0,
+      "dur": 2.0,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "binh-than",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "trung-op"
+      ],
+      "fx": [],
+      "sfx": [
+        "meme-rimshot"
+      ],
+      "camera": "tinh",
+      "note": "Trứng thở dài, chảo vẫn cười. Chữ dập: NAILED IT."
+    }
+  ],
+  "memes": [
+    {
+      "t": 3.5,
+      "type": "zoom",
+      "z": 1.2,
+      "dur": 0.4
+    },
+    {
+      "t": 5.0,
+      "type": "stamp",
+      "text": "3... 2...",
+      "dur": 1.4,
+      "y": 1500
+    },
+    {
+      "t": 8.0,
+      "type": "flash",
+      "dur": 0.2
+    },
+    {
+      "t": 8.0,
+      "type": "shake",
+      "amp": 22,
+      "dur": 0.5
+    },
+    {
+      "t": 13.0,
+      "type": "stamp",
+      "text": "NAILED IT",
+      "dur": 2.0,
+      "y": 1500,
+      "color": "#fff"
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "dur": 3.5,
+      "text": "Me flipping an egg like a pro"
+    },
+    {
+      "t": 10.0,
+      "dur": 4.0,
+      "text": "...in my head"
+    }
+  ],
+  "punchline": "Chảo nghĩ mình hất trúng, nhưng trứng đã đáp ngoài.",
+  "loop_note": "Cắt về khung đầu: trứng mới trên chảo, chảo khởi động lại.",
+  "can_ve_moi": "Nhân vật Trứng Ốp (dùng chung s003), Chảo (có mặt, biểu cảm tu-tin/tap-trung/tu-man); camera theo-trung (đi theo trứng); fx duong-toc-do, dung-hinh; âm voice-chao-hm, voice-trung-oa.",
+  "review": {
+    "bien_tap_hai": null,
+    "kiem_tra_hinh": null,
+    "nguoi_dung": null
+  }
+}

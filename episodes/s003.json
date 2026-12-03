@@ -1,0 +1,236 @@
+{
+  "id": "s003",
+  "status": "kich-ban",
+  "format": "short",
+  "title_working": "Expectation vs Reality",
+  "logline": "Màn hình chia đôi: bên trái video nấu ăn hoàn hảo, bên phải 'mình' làm đúng từng bước y chang nhưng mọi thứ hỏng. Cùng một quả trứng ốp lết, hai số phận.",
+  "co_che_hai": [
+    "phan-ung",
+    "dao-nguoc",
+    "hau-qua"
+  ],
+  "hook_frame": "Màn hình chia đôi, nhãn VIDEO ở trái, ME ở phải: cùng một cái chảo, trái trứng ốp vàng óng, phải chảo trống kèm vỏ trứng.",
+  "duration_s": 15,
+  "loop": true,
+  "cast": [
+    "trung-op",
+    "chao"
+  ],
+  "bg": "bep-chia-doi",
+  "muon_gi": "Trứng muốn thành bản hoàn hảo như trong video.",
+  "nguoi_xem_thay_minh": "Ai cũng từng làm theo video nấu ăn rồi ra kết quả khác hẳn.",
+  "beats": [
+    {
+      "t": 0.0,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "tu-tin",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao"
+      ],
+      "fx": [
+        "sao-lap-lanh"
+      ],
+      "sfx": [
+        "nhac-bep-nhe"
+      ],
+      "camera": "chia-doi",
+      "note": "Hai nửa cùng bố cục. Trái: chảo sạch bóng, đập trứng gọn một tiếng cách. Phải: đập trứng, vỏ rơi vào chảo, lòng đỏ vỡ. Nhãn VIDEO / ME."
+    },
+    {
+      "t": 2.5,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "lat-trung",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao"
+      ],
+      "fx": [
+        "sao-lap-lanh",
+        "khoi"
+      ],
+      "sfx": [
+        "whoosh",
+        "meme-boom"
+      ],
+      "camera": "chia-doi",
+      "note": "Bước lật. Trái: trứng xoay nhẹ trên không rồi đáp đẹp, sao lấp lánh. Phải: trứng dính chảo, lật thì rách đôi. Chữ dập: STEP 2."
+    },
+    {
+      "t": 5.0,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "hanh-dien",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao"
+      ],
+      "fx": [
+        "khoi"
+      ],
+      "sfx": [
+        "liec-tick"
+      ],
+      "camera": "chia-doi",
+      "note": "Bước nêm gia vị. Trái: rắc muối thành vệt đẹp như tuyết. Phải: nắp hũ rơi, đổ cả hũ muối thành núi trên trứng."
+    },
+    {
+      "t": 7.5,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "chay-khet",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao"
+      ],
+      "fx": [
+        "khoi",
+        "lua-nho"
+      ],
+      "sfx": [
+        "sizzle",
+        "tiktak"
+      ],
+      "camera": "chia-doi",
+      "note": "Bước chờ chín. Trái: trứng vàng ươm, hơi nóng thơm bay thành hình tim. Phải: khói đen bốc lên, chảo bắt lửa nhỏ."
+    },
+    {
+      "t": 10.0,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "chet-lang",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao",
+        "chuong-bao-chay"
+      ],
+      "fx": [
+        "khoi",
+        "rung-camera"
+      ],
+      "sfx": [
+        "chuong-bao-chay",
+        "meme-bruh"
+      ],
+      "camera": "chia-doi",
+      "note": "Bước dọn ra đĩa. Trái: trứng đáp xuống đĩa trắng, ánh sáng vàng, nhạc êm. Phải: chuông báo cháy treo trần kêu ầm ĩ, trứng đen thui nhìn thẳng camera, mặt lạnh."
+    },
+    {
+      "t": 12.5,
+      "dur": 2.5,
+      "who": "trung-op",
+      "action": "dien",
+      "expr": "binh-than",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "chao"
+      ],
+      "fx": [],
+      "sfx": [
+        "meme-rimshot"
+      ],
+      "camera": "chia-doi",
+      "note": "Hai nửa nhìn camera cùng lúc. Trái: tỏa sáng. Phải: tắt chuông, trứng đen nhắm mắt thở dài. Chữ dập: SAME RECIPE."
+    }
+  ],
+  "memes": [
+    {
+      "t": 0.0,
+      "type": "stamp",
+      "text": "VIDEO | ME",
+      "dur": 1.5,
+      "y": 1500
+    },
+    {
+      "t": 2.5,
+      "type": "stamp",
+      "text": "STEP 2",
+      "dur": 1.2,
+      "y": 1500
+    },
+    {
+      "t": 5.0,
+      "type": "stamp",
+      "text": "STEP 3",
+      "dur": 1.2,
+      "y": 1500
+    },
+    {
+      "t": 10.0,
+      "type": "flash",
+      "dur": 0.2,
+      "color": "#ff3b30"
+    },
+    {
+      "t": 10.0,
+      "type": "shake",
+      "amp": 22,
+      "dur": 0.6
+    },
+    {
+      "t": 12.5,
+      "type": "stamp",
+      "text": "SAME RECIPE",
+      "dur": 2.0,
+      "y": 1500,
+      "color": "#fff"
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "dur": 3.5,
+      "text": "Cooking videos vs. me"
+    },
+    {
+      "t": 12.5,
+      "dur": 2.5,
+      "text": "Same recipe. Same pan."
+    }
+  ],
+  "punchline": "Hai nửa màn hình làm đúng cùng một công thức, kết quả trái ngược.",
+  "loop_note": "Khung cuối trái giữ sáng, phải tắt chuông; cắt về khung đầu: cả hai nửa sạch lại như chưa nấu.",
+  "can_ve_moi": "Nhân vật Trứng Ốp (trứng chiên có mặt, 2 trạng thái: hoàn hảo và cháy); chảo; chuông báo cháy; bố cục chia đôi (camera chia 2 nửa đồng bộ); fx lua-nho, sao-lap-lanh; âm chuong-bao-chay, nhac-bep-nhe, tiktak.",
+  "review": {
+    "bien_tap_hai": null,
+    "kiem_tra_hinh": null,
+    "nguoi_dung": null
+  }
+}

@@ -64,6 +64,14 @@ VOLUME = {
     "record-scratch":   {"db": -5},
     "sting-cang-thang": {"db": -8},
     "sting-ngo-ngac":   {"db": -11},
+    "voice-pip-hehe":      {"db": -6,  "note": "Pip cười hehe sau keng 1"},
+    "voice-pip-hehe-to":   {"db": -4,  "note": "Pip cười 3 nhịp sau keng 2, cao hơn"},
+    "voice-pip-ung":       {"db": -8,  "note": "ư-ư gồng lấy đà lần 3"},
+    "voice-pip-oa":        {"db": -6,  "note": "oa! hoảng thấy miếng băng"},
+    "voice-pip-ut":        {"db": -8,  "note": "ưt! bị đè lên băng"},
+    "voice-pip-heh-guong": {"db": -9,  "note": "heh-heh cười gượng, run"},
+    "voice-pip-o-hoi":     {"db": -9,  "note": "ơ? tò mò nhìn bát"},
+    "voice-pip-hee-suong": {"db": -5,  "note": "punchline: hee~ sướng tê, đứng một mình sau tink"},
     "im-lang":          {"db": 0, "cue": True, "note": "LỆNH: cắt hết âm (nền + nhạc + loop) tại frame này"},
 }
 
@@ -579,6 +587,82 @@ def sting_ngo_ngac():
 
 
 # ---------------------------------------------------------------------------
+# Giọng Pip: vô nghĩa, cao, ngắn (tổng hợp nguồn hài + formant, không phải lời thật)
+# ---------------------------------------------------------------------------
+
+VOWELS = {  # formant F1, F2 (Hz)
+    "i": (320, 2500), "e": (500, 2200), "a": (800, 1300), "o": (500, 900), "u": (350, 800),
+}
+
+
+def pip_syl(dur, f_pts, vowel=("e", "e"), vib=0.0, breath=0.0, vol=1.0, name="v"):
+    """Một âm tiết: cao độ nội suy theo f_pts [(t,Hz)], nguyên âm trượt vowel[0]->vowel[1]."""
+    t = tline(dur)
+    r = rng(name + str(dur) + str(f_pts[0][1]))
+    f0 = np.interp(t, [p[0] for p in f_pts], [p[1] for p in f_pts])
+    f0 = f0 * (1 + vib * np.sin(2 * np.pi * 6.5 * t))
+    ph = phase_of(f0)
+    k = np.linspace(0, 1, len(t))
+    F1 = VOWELS[vowel[0]][0] * (1 - k) + VOWELS[vowel[1]][0] * k
+    F2 = VOWELS[vowel[0]][1] * (1 - k) + VOWELS[vowel[1]][1] * k
+    y = np.zeros_like(t)
+    for h in range(1, 30):
+        fh = f0 * h
+        amp = (1 / h) * (np.exp(-0.5 * ((fh - F1) / 200) ** 2) + 0.6 * np.exp(-0.5 * ((fh - F2) / 300) ** 2) + 0.03)
+        y += amp * np.sin(h * ph) * (fh < 7000)
+    if breath:
+        y += breath * fft_filter(r.standard_normal(len(t)), lo=1500, hi=6000) * 0.4
+    a = np.interp(t, [0, 0.02, dur * 0.6, dur], [0, 1, 0.9, 0])
+    return fade(y * a * vol, 0.004, 0.02)
+
+
+def pip_seq(parts, gap=0.05):
+    out = np.zeros(int(sum(len(p) for p in parts) + gap * SR * len(parts)) + 100)
+    at = 0.0
+    for p in parts:
+        place(out, p, at)
+        at += len(p) / SR + gap
+    return out[: int(at * SR)]
+
+
+def voice_pip_hehe():
+    return pip_seq([pip_syl(0.11, [(0, 900), (0.11, 1000)], ("e", "i"), name="h1"),
+                    pip_syl(0.11, [(0, 950), (0.11, 1100)], ("e", "i"), name="h2")], 0.07)
+
+
+def voice_pip_hehe_to():
+    return pip_seq([pip_syl(0.12, [(0, 1000), (0.12, 1150)], ("e", "i"), vib=0.01, name="g1"),
+                    pip_syl(0.12, [(0, 1100), (0.12, 1250)], ("e", "i"), vib=0.01, name="g2"),
+                    pip_syl(0.2, [(0, 1250), (0.2, 1400)], ("e", "i"), vib=0.02, name="g3")], 0.06)
+
+
+def voice_pip_ung():
+    return pip_syl(0.5, [(0, 520), (0.5, 760)], ("u", "o"), vib=0.03, breath=0.2, name="ung")
+
+
+def voice_pip_oa():
+    return pip_syl(0.25, [(0, 700), (0.08, 1500), (0.25, 1200)], ("o", "a"), vib=0.02, name="oa")
+
+
+def voice_pip_ut():
+    return pip_syl(0.12, [(0, 1100), (0.12, 600)], ("u", "u"), name="ut")
+
+
+def voice_pip_heh_guong():
+    return pip_seq([pip_syl(0.1, [(0, 700), (0.1, 740)], ("e", "e"), vib=0.04, name="n1"),
+                    pip_syl(0.12, [(0, 680), (0.12, 640)], ("e", "e"), vib=0.04, name="n2")], 0.14)
+
+
+def voice_pip_o_hoi():
+    return pip_syl(0.28, [(0, 600), (0.28, 1000)], ("o", "e"), vib=0.01, name="oh")
+
+
+def voice_pip_hee_suong():
+    return pip_seq([pip_syl(0.12, [(0, 1100), (0.12, 1250)], ("e", "i"), breath=0.5, name="s1"),
+                    pip_syl(0.55, [(0, 1250), (0.1, 1500), (0.55, 1380)], ("i", "e"), vib=0.04, breath=0.3, name="s2")], 0.05)
+
+
+# ---------------------------------------------------------------------------
 
 GENERATORS = {
     "phong-bep-ngay": phong_bep_ngay,
@@ -610,6 +694,14 @@ GENERATORS = {
     "sting-cang-thang": sting_cang_thang,
     "sting-ngo-ngac": sting_ngo_ngac,
     "im-lang": cue_silence,
+    "voice-pip-hehe": voice_pip_hehe,
+    "voice-pip-hehe-to": voice_pip_hehe_to,
+    "voice-pip-ung": voice_pip_ung,
+    "voice-pip-oa": voice_pip_oa,
+    "voice-pip-ut": voice_pip_ut,
+    "voice-pip-heh-guong": voice_pip_heh_guong,
+    "voice-pip-o-hoi": voice_pip_o_hoi,
+    "voice-pip-hee-suong": voice_pip_hee_suong,
 }
 
 # Chỗ đặt sfx trong s001 (giây). Frame = round(t * 30). Phòng hoạt họa phát
@@ -617,18 +709,25 @@ GENERATORS = {
 CUES_S001 = [
     {"sfx": "phong-bep-ngay", "t": 0.0, "until": 3.3, "offset": "t", "note": "loop, offset theo thời gian tập"},
     {"sfx": "keng-nhe", "t": 0.6},
+    {"sfx": "voice-pip-hehe", "t": 0.7},
     {"sfx": "keng-to", "t": 1.8},
+    {"sfx": "voice-pip-hehe-to", "t": 1.95},
+    {"sfx": "voice-pip-ung", "t": 2.78},
     {"sfx": "keo-cang", "t": 2.8, "note": "file 0.5s, kết thúc đúng 3.3"},
     {"sfx": "cac", "t": 3.3},
     {"sfx": "cat-am-nen", "t": 3.3, "note": "cắt phụt nền cùng frame với cac"},
     {"sfx": "bang-bat", "t": 3.6},
     {"sfx": "bang-dap-dat", "t": 4.1, "note": "băng đáp lúc 4.1 (trong beat 3.6 dù kịch bản ghi sfx ở beat 4.2)"},
     {"sfx": "giat-minh", "t": 5.4},
+    {"sfx": "voice-pip-oa", "t": 5.42},
     {"sfx": "lan-loop", "t": 5.65, "until": 6.2, "note": "loop trong lúc lăn"},
     {"sfx": "dinh-bang", "t": 6.2},
+    {"sfx": "voice-pip-ut", "t": 6.2},
     {"sfx": "boing-bung", "t": 6.5},
     {"sfx": "phong-bep-ngay", "t": 7.0, "until": 9.2, "offset": "t", "note": "vào lại đột ngột (không fade) đúng lúc cười gượng"},
     {"sfx": "huyt-sao-gia-vo", "t": 7.0},
+    {"sfx": "voice-pip-heh-guong", "t": 7.85},
+    {"sfx": "voice-pip-o-hoi", "t": 8.05},
     {"sfx": "liec-tick", "t": 8.0},
     {"sfx": "liec-tick", "t": 8.2},
     {"sfx": "liec-tick", "t": 8.4},
@@ -637,6 +736,7 @@ CUES_S001 = [
     {"sfx": "keo-cang-nho", "t": 9.0},
     {"sfx": "cat-am-nen", "t": 9.2, "note": "im lặng 0.3s trước punchline"},
     {"sfx": "tink", "t": 9.5},
+    {"sfx": "voice-pip-hee-suong", "t": 9.58, "note": "giọng Pip sau tink"},
     {"sfx": "phong-bep-ngay", "t": 10.4, "until": 10.5, "offset": "t", "fade_in": 0.1,
      "note": "nền fade-in 0.1s cuối để nối khung 0; KHÔNG bật nền ở 9.5 để tink đứng một mình"},
 ]

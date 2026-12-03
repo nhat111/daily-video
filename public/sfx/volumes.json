@@ -232,6 +232,70 @@
       "cue": true,
       "dur_s": 0.0333,
       "note": "LỆNH: cắt hết âm (nền + nhạc + loop) tại frame này"
+    },
+    "voice-pip-hehe": {
+      "db": -6,
+      "gain": 0.5012,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.36,
+      "note": "Pip cười hehe sau keng 1"
+    },
+    "voice-pip-hehe-to": {
+      "db": -4,
+      "gain": 0.631,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.62,
+      "note": "Pip cười 3 nhịp sau keng 2, cao hơn"
+    },
+    "voice-pip-ung": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.5,
+      "note": "ư-ư gồng lấy đà lần 3"
+    },
+    "voice-pip-oa": {
+      "db": -6,
+      "gain": 0.5012,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.25,
+      "note": "oa! hoảng thấy miếng băng"
+    },
+    "voice-pip-ut": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.12,
+      "note": "ưt! bị đè lên băng"
+    },
+    "voice-pip-heh-guong": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.5,
+      "note": "heh-heh cười gượng, run"
+    },
+    "voice-pip-o-hoi": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.28,
+      "note": "ơ? tò mò nhìn bát"
+    },
+    "voice-pip-hee-suong": {
+      "db": -5,
+      "gain": 0.5623,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.77,
+      "note": "punchline: hee~ sướng tê, đứng một mình sau tink"
     }
   }
 }

@@ -58,6 +58,48 @@ const AmThanh: React.FC<EpisodeProps> = ({ episode, sfx, cues, gains }) => {
   );
 };
 
+// Chữ meme tiếng Anh: dải y 260–560 (dưới vùng an toàn trên), trắng viền đen dày, pop-in nhẹ.
+// Bản ngang đặt ở dải trên cùng, nhỏ hơn.
+const Caption: React.FC<{ ep: EpisodeProps["episode"]; t: number }> = ({ ep, t }) => {
+  const { width, height } = useVideoConfig();
+  const caps: { t: number; dur: number; text: string }[] = ep.captions ?? [];
+  const c = caps.find((x) => t >= x.t && t < x.t + x.dur);
+  if (!c) return null;
+  const portrait = height >= width;
+  const k = Math.min(1, (t - c.t) / 0.15);
+  const out = Math.min(1, (c.t + c.dur - t) / 0.12);
+  const pop = 0.9 + 0.1 * Math.min(1, k * 1.4);
+  const size = portrait ? 76 : 64;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: portrait ? 60 : 160,
+        right: portrait ? 60 : 160,
+        top: portrait ? 260 : 40,
+        height: portrait ? 300 : 200,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        opacity: Math.min(k, out),
+        transform: `scale(${pop})`,
+        fontFamily: "Impact, 'Arial Black', 'Liberation Sans', sans-serif",
+        fontWeight: 900,
+        fontSize: size,
+        lineHeight: 1.1,
+        color: "#fff",
+        WebkitTextStroke: `${Math.round(size * 0.16)}px #000`,
+        paintOrder: "stroke fill",
+        strokeLinejoin: "round",
+        textTransform: "uppercase",
+      } as React.CSSProperties}
+    >
+      {c.text}
+    </div>
+  );
+};
+
 export const Episode: React.FC<EpisodeProps> = (props) => {
   const { episode: ep } = props;
   const frame = useCurrentFrame();
@@ -164,6 +206,7 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
           {khe && <BuiNang w={0} period={1} hits={[]} t={t} khe={khe} />}
         </g>
       </svg>
+      <Caption ep={ep} t={t} />
       <AmThanh {...props} />
     </AbsoluteFill>
   );

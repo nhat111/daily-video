@@ -86,7 +86,8 @@
         "lap-lanh-bat"
       ],
       "sfx": [
-        "keng-nhe"
+        "keng-nhe",
+        "voice-pip-hehe"
       ],
       "camera": "tinh",
       "note": "Keng 1 (THIẾT LẬP). Gáy (chỗ dán băng) chạm mép bát ở t=0.6, Pip bẹp 0.85 rồi bung. bat-rung {bien_do: 1, nay_px: 0}: bát lắc 2-3 nhịp. song-keng {so_vong: 2, do_day: 'vua'} lan từ điểm chạm. rung-thach {bien_do: 1}: Pip rung tắt dần ~0.5s, mặt sướng, má hồng. Tắt tiếng vẫn thấy: chạm, bát rung, sóng lan, Pip rung sướng."
@@ -126,7 +127,8 @@
         "lap-lanh-bat"
       ],
       "sfx": [
-        "keng-to"
+        "keng-to",
+        "voice-pip-hehe-to"
       ],
       "camera": "rung-nhe",
       "note": "Keng 2 (LẶP LẠI, to hơn). Bật ra từ cú 1 thành lấy đà sâu hơn (-30 độ), chạm ở t=1.8. bat-rung {bien_do: 2, nay_px: 15}: bát nảy khỏi mặt bếp. song-keng {so_vong: 4, do_day: 'day'} lan gần hết khung, đẩy bụi nắng dạt ra. rung-thach {bien_do: 2}, mặt sướng lim dim (tham số của suong-nham-mat), má hồng đậm. Hai cú gõ xong trước t=2.8."
@@ -160,7 +162,8 @@
         "lap-lanh-bat"
       ],
       "sfx": [
-        "keo-cang"
+        "keo-cang",
+        "voice-pip-ung"
       ],
       "camera": "tinh",
       "note": "Lấy đà lần 3 to nhất: ngả -40 độ, kéo dài 1.3, chân miết lùi, mặt mim (lông mày nhíu, môi mím). Giữ 0.15s ở đỉnh. Khán giả chờ cú keng to nhất."
@@ -310,7 +313,9 @@
         "giat-minh",
         "lan-loop",
         "dinh-bang",
-        "boing-bung"
+        "boing-bung",
+        "voice-pip-oa",
+        "voice-pip-ut"
       ],
       "camera": "cat-rong",
       "note": "Cắt về khung rộng (y như khung đầu). 0.35s đầu: hoảng (mắt to gấp đôi, thân co squash 0.8, mắt chốt vào miếng băng). Rồi lăn về trái tới [360,1250], lộn ngược sao cho đúng chỗ gáy đè lên băng ở t=6.2 (bẹp 0.6, mặt mim nhắm tịt cầu may), bung dậy ở t=6.5 với băng đã dính lại đúng vị trí cũ; cú bung cao su làm các đoạn nứt thò ngoài băng khép lại (vet-nut do_dai 1 -> 0, chỉ còn dưới băng). Kết thúc beat Pip đã nảy về gần chỗ cũ."
@@ -344,7 +349,8 @@
       ],
       "sfx": [
         "phong-bep-ngay",
-        "huyt-sao-gia-vo"
+        "huyt-sao-gia-vo",
+        "voice-pip-heh-guong"
       ],
       "camera": "tinh",
       "note": "Giả vờ không sao. Đúng lúc Pip nhoẻn nụ cười gượng (t=7.0) thì âm nền quay lại như 'mọi thứ bình thường'. Nhún nhảy tại chỗ 2 nhịp, mắt lim dim ngó trần, huýt sáo lạc điệu, giọt mồ hôi trượt má và rơi ở t=7.8. Không nhìn bát."
@@ -397,7 +403,8 @@
       "sfx": [
         "phong-bep-ngay",
         "liec-tick",
-        "keo-cang-nho"
+        "keo-cang-nho",
+        "voice-pip-o-hoi"
       ],
       "camera": "tinh",
       "note": "Liếc + nhích. Liếc bát -> nhìn khán giả cười gượng -> liếc bát lần nữa, mắt dính lại, lông mày nhướng (8.0-8.6). Rồi lấy đà tí hon -5 độ (lay-da-go góc nhỏ, so với -22/-30/-40 trước đó), nhích gáy về phía mép bát 3 nấc giật cục, mặt chuyển sang mim (8.6-9.2)."
@@ -464,7 +471,8 @@
       ],
       "sfx": [
         "tink",
-        "phong-bep-ngay"
+        "phong-bep-ngay",
+        "voice-pip-hee-suong"
       ],
       "camera": "tinh",
       "note": "PUNCHLINE 'tink'. Chạm cực khẽ ở t=9.5. Bát không rung. song-keng {so_vong: 1, do_day: 'day'}: một vòng sóng dày, rõ trên điện thoại, lan chậm. Mặt Pip tan chảy thành suong-nham-mat mức cao nhất: mắt nhắm cong, miệng cười ngoác, má hồng đậm, rung thạch nhẹ. Giữ khung này 0.8s (khoảnh khắc chụp màn hình). Để lửng: không có gì xảy ra với băng, khán giả tự hỏi. t=10.3-10.5: Pip bắt đầu bật ra khỏi bát về tư thế lấy đà, tới -12 độ ở khung cuối. Room tone fade-in 0.1s cuối để khớp khung 0."
@@ -487,5 +495,17 @@
     },
     "kiem_tra_hinh": null,
     "nguoi_dung": "duyệt kịch bản"
-  }
+  },
+  "captions": [
+    {
+      "t": 0.0,
+      "dur": 3.2,
+      "text": "When it feels WAY too good to stop"
+    },
+    {
+      "t": 6.9,
+      "dur": 3.6,
+      "text": "Me, after swearing I'd never do it again"
+    }
+  ]
 }

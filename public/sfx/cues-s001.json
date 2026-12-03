@@ -17,9 +17,24 @@
       "frame": 18
     },
     {
+      "sfx": "voice-pip-hehe",
+      "t": 0.7,
+      "frame": 21
+    },
+    {
       "sfx": "keng-to",
       "t": 1.8,
       "frame": 54
+    },
+    {
+      "sfx": "voice-pip-hehe-to",
+      "t": 1.95,
+      "frame": 58
+    },
+    {
+      "sfx": "voice-pip-ung",
+      "t": 2.78,
+      "frame": 83
     },
     {
       "sfx": "keo-cang",
@@ -55,6 +70,11 @@
       "frame": 162
     },
     {
+      "sfx": "voice-pip-oa",
+      "t": 5.42,
+      "frame": 163
+    },
+    {
       "sfx": "lan-loop",
       "t": 5.65,
       "until": 6.2,
@@ -64,6 +84,11 @@
     },
     {
       "sfx": "dinh-bang",
+      "t": 6.2,
+      "frame": 186
+    },
+    {
+      "sfx": "voice-pip-ut",
       "t": 6.2,
       "frame": 186
     },
@@ -85,6 +110,16 @@
       "sfx": "huyt-sao-gia-vo",
       "t": 7.0,
       "frame": 210
+    },
+    {
+      "sfx": "voice-pip-heh-guong",
+      "t": 7.85,
+      "frame": 236
+    },
+    {
+      "sfx": "voice-pip-o-hoi",
+      "t": 8.05,
+      "frame": 242
     },
     {
       "sfx": "liec-tick",
@@ -126,6 +161,12 @@
       "sfx": "tink",
       "t": 9.5,
       "frame": 285
+    },
+    {
+      "sfx": "voice-pip-hee-suong",
+      "t": 9.58,
+      "note": "giọng Pip sau tink",
+      "frame": 287
     },
     {
       "sfx": "phong-bep-ngay",

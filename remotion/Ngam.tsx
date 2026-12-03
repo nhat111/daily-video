@@ -6,7 +6,7 @@ import type { EpisodeProps } from "./lib/types";
 import { damped, easeIn, hash, prog, springK } from "./lib/math";
 import { AmThanh, Caption, MemeOverlay, memeCam } from "./Overlay";
 
-const INK = "#1E1A18";
+const INK = "#2A2F4F"; // màu nét đặc điểm (mắt, miệng), không còn viền đen quanh hình khối
 
 // ---------- tiện ích ----------
 const interp = (keys: [number, number][], t: number) => {
@@ -86,7 +86,7 @@ const Face: React.FC<{ expr: string; fx: number; fy: number; t: number }> = ({ e
           {ex.map((x, i) => (
             <g key={i}>
               <path d={`M ${x - 16} ${fy - 8} A 16 16 0 0 0 ${x + 16} ${fy - 8} Z`} fill={INK} />
-              <line x1={x - 19} y1={fy - 8} x2={x + 19} y2={fy - 8} stroke={INK} strokeWidth={7} strokeLinecap="round" />
+              <line x1={x - 19} y1={fy - 8} x2={x + 19} y2={fy - 8} strokeLinecap="round" />
             </g>
           ))}
           {mouth(`M ${fx - 14} ${fy + 38} Q ${fx} ${fy + 44} ${fx + 14} ${fy + 38}`)}
@@ -106,7 +106,7 @@ const Face: React.FC<{ expr: string; fx: number; fy: number; t: number }> = ({ e
         <g>
           {ex.map((x, i) => <g key={i}>{flat(x)}</g>)}
           <ellipse cx={fx} cy={fy + 36} rx={9} ry={5 + 3 * Math.sin(t * 2.4)} fill={INK} />
-          <circle cx={fx + 24} cy={fy + 14} r={r} fill="#EAF6FF" stroke={INK} strokeWidth={4} opacity={0.95} />
+          <circle cx={fx + 24} cy={fy + 14} r={r} fill="#EAF6FF" opacity={0.95} />
         </g>
       );
     }
@@ -139,10 +139,10 @@ const Face: React.FC<{ expr: string; fx: number; fy: number; t: number }> = ({ e
         <g>
           {ex.map((x, i) => (
             <g key={i}>
-              <circle cx={x} cy={fy - 8} r={16} fill="#fff" stroke={INK} strokeWidth={5} />
+              <circle cx={x} cy={fy - 8} r={16} fill="#fff" />
               <circle cx={x + look} cy={fy - 6} r={8} fill={INK} />
-              <path d={`M ${x - 19} ${fy - 22} L ${x + 19} ${fy - 22} L ${x + 19} ${fy - 9} L ${x - 19} ${fy - 9} Z`} fill="#FFF8EC" stroke="none" />
-              <line x1={x - 19} y1={fy - 9} x2={x + 19} y2={fy - 9} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+              <path d={`M ${x - 19} ${fy - 22} L ${x + 19} ${fy - 22} L ${x + 19} ${fy - 9} L ${x - 19} ${fy - 9} Z`} fill="#FFFFFF" stroke="none" />
+              <line x1={x - 19} y1={fy - 9} x2={x + 19} y2={fy - 9} strokeLinecap="round" />
             </g>
           ))}
           {mouth(`M ${fx - 14} ${fy + 40} L ${fx + 14} ${fy + 40}`)}
@@ -158,14 +158,14 @@ const Face: React.FC<{ expr: string; fx: number; fy: number; t: number }> = ({ e
 const BODY = "M 380 1250 C 380 1390 440 1450 500 1450 L 580 1450 C 640 1450 700 1390 700 1250 Z";
 const Bowl: React.FC<{ dirty?: number; noodles?: boolean }> = ({ dirty = 1, noodles = true }) => (
   <g>
-    <rect x={488} y={1438} width={104} height={14} rx={6} fill="#E9DFC8" stroke={INK} strokeWidth={7} />
-    <path d={BODY} fill="#FFF8EC" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <rect x={488} y={1438} width={104} height={14} rx={6} fill="#E9DFC8" />
+    <path d={BODY} fill="#FFF8EC" />
     {/* vệt sốt, mỡ */}
     <ellipse cx={446} cy={1300} rx={28 * dirty} ry={18 * dirty} fill="#E27A3F" />
     <ellipse cx={640} cy={1402} rx={22 * dirty} ry={13 * dirty} fill="#C94E2E" />
     <ellipse cx={575} cy={1272} rx={36 * dirty} ry={8 * dirty} fill="#E27A3F" />
     <circle cx={470} cy={1400} r={9 * dirty} fill="#E9C46A" />
-    <ellipse cx={540} cy={1250} rx={160} ry={26} fill="#E9DFC8" stroke={INK} strokeWidth={8} />
+    <ellipse cx={540} cy={1250} rx={160} ry={26} fill="#E9DFC8" />
     <ellipse cx={540} cy={1254} rx={120} ry={14} fill="#D8C9A8" />
     {noodles && <path d="M 610 1262 q 12 20 0 40 q -12 18 4 36" fill="none" stroke="#F0D36B" strokeWidth={9} strokeLinecap="round" />}
     {noodles && <path d="M 470 1262 q -10 16 2 28" fill="none" stroke="#F0D36B" strokeWidth={9} strokeLinecap="round" />}
@@ -177,10 +177,10 @@ const Fish: React.FC<{ x: number; y: number; dir: number; t: number }> = ({ x, y
   const flap = Math.sin(t * 14) * 9;
   return (
     <g transform={`translate(${x} ${y}) scale(${dir} 1)`}>
-      <path d={`M -34 0 L -68 ${-20 + flap} L -68 ${20 + flap} Z`} fill="#FF8A3D" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      <ellipse cx={0} cy={0} rx={42} ry={27} fill="#FF9F4A" stroke={INK} strokeWidth={6} />
-      <path d="M -6 -26 Q 6 -46 20 -24" fill="#FF8A3D" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      <circle cx={20} cy={-5} r={8} fill="#fff" stroke={INK} strokeWidth={4} />
+      <path d={`M -34 0 L -68 ${-20 + flap} L -68 ${20 + flap} Z`} fill="#FF8A3D" />
+      <ellipse cx={0} cy={0} rx={42} ry={27} fill="#FF9F4A" />
+      <path d="M -6 -26 Q 6 -46 20 -24" fill="#FF8A3D" />
+      <circle cx={20} cy={-5} r={8} fill="#fff" />
       <circle cx={22} cy={-5} r={3.5} fill={INK} />
       <path d="M 34 8 Q 40 12 34 16" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
     </g>
@@ -253,7 +253,7 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
         </defs>
         <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 1250) scale(1.1) translate(-540 -1250)`}>
           {/* tường + gạch */}
-          <rect x={-200} y={-200} width={1480} height={2400} fill="#FFF4DE" />
+          <rect x={-200} y={-200} width={1480} height={2400} fill="#FDE6C9" />
           <rect x={-200} y={960} width={1480} height={560} fill="#BFE8D6" />
           {Array.from({ length: 6 }).map((_, r) => (
             <g key={r}>
@@ -263,18 +263,18 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
               ))}
             </g>
           ))}
-          <line x1={-200} x2={1280} y1={960} y2={960} stroke={INK} strokeWidth={8} />
+          <line x1={-200} x2={1280} y1={960} y2={960} />
 
           {/* cửa sổ */}
           <g>
             <rect x={70} y={620} width={370} height={280} rx={14} fill={sky} />
             <g clipPath="url(#ng-cua)">
               {(1 - nightK) > 0.05 && (
-                <circle cx={sunX} cy={sunY} r={40} fill="#FFE27A" stroke={INK} strokeWidth={6} opacity={1 - nightK} />
+                <circle cx={sunX} cy={sunY} r={40} fill="#FFE27A" opacity={1 - nightK} />
               )}
               {nightK > 0.05 && (
                 <g opacity={nightK}>
-                  <circle cx={340} cy={700} r={36} fill="#FFF3C0" stroke={INK} strokeWidth={6} />
+                  <circle cx={340} cy={700} r={36} fill="#FFF3C0" />
                   <circle cx={354} cy={692} r={30} fill="#2A3262" />
                   {[[140, 690], [220, 740], [290, 660], [180, 820], [380, 800]].map(([x, y], i) => (
                     <circle key={i} cx={x} cy={y + Math.sin(t * 3 + i) * 2} r={4} fill="#FFF" />
@@ -282,15 +282,14 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
                 </g>
               )}
             </g>
-            <rect x={243} y={620} width={14} height={280} fill="#FFFDF6" stroke={INK} strokeWidth={5} />
-            <rect x={70} y={750} width={370} height={14} fill="#FFFDF6" stroke={INK} strokeWidth={5} />
-            <rect x={70} y={620} width={370} height={280} rx={14} fill="none" stroke={INK} strokeWidth={8} />
-            <rect x={50} y={896} width={410} height={22} rx={9} fill="#FFFDF6" stroke={INK} strokeWidth={8} />
+            <rect x={243} y={620} width={14} height={280} fill="#FFFDF6" />
+            <rect x={70} y={750} width={370} height={14} fill="#FFFDF6" />
+            <rect x={50} y={896} width={410} height={22} rx={9} fill="#FFFDF6" />
           </g>
 
           {/* đồng hồ đếm ngược */}
           <g transform={`translate(840 690) scale(${timerPop}) translate(-840 -690)`}>
-            <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" stroke={INK} strokeWidth={8} />
+            <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" />
             <rect x={705} y={645} width={270} height={90} rx={12} fill={blink ? "#5A1F1F" : "#1B1B21"} />
             <text x={840} y={716} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={84}
               fill={t >= T_NIGHT && t < T_LAND + 0.1 ? "#FF5A4A" : "#7CFFB2"}>{timerText(t)}</text>
@@ -298,16 +297,15 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
 
           {/* vòi nước */}
           <g>
-            <rect x={760} y={820} width={44} height={170} rx={12} fill="#C9CED6" stroke={INK} strokeWidth={8} />
-            <path d="M 782 840 Q 782 790 730 790 L 590 790 Q 540 790 540 840 L 540 970" fill="none" stroke={INK} strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 782 840 Q 782 790 730 790 L 590 790 Q 540 790 540 840 L 540 970" fill="none" stroke="#C9CED6" strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
-            <rect x={522} y={966} width={36} height={22} rx={6} fill="#AEB5BF" stroke={INK} strokeWidth={6} />
-            {dripOn && <path d={`M 540 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" stroke={INK} strokeWidth={3} />}
+            <rect x={760} y={820} width={44} height={170} rx={12} fill="#9FB1C8" />
+            <path d="M 782 840 Q 782 790 730 790 L 590 790 Q 540 790 540 840 L 540 970" fill="none" stroke="#9FB1C8" strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
+            <rect x={522} y={966} width={36} height={22} rx={6} fill="#AEB5BF" />
+            {dripOn && <path d={`M 540 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" />}
           </g>
 
           {/* bồn inox */}
-          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#C9CED6" stroke={INK} strokeWidth={8} />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#EEF1F5" stroke={INK} strokeWidth={8} />
+          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#9FB1C8" />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#D3DEEC" />
 
           <g clipPath="url(#ng-bon)">
             {/* tảo mọc dưới đáy */}
@@ -347,14 +345,14 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
               <ellipse key={i} cx={BX0 + 20 + i * 56 + hash(i) * 18} cy={level + 3} rx={26 * mossK} ry={7 * mossK} fill="#5E9A3C" />
             ))}
             {mossK > 0 && Array.from({ length: 8 }).map((_, i) => (
-              <circle key={i} cx={BX0 + 50 + i * 85 + hash(i + 5) * 20} cy={level - 4 + Math.sin(t * 2 + i) * 2} r={12 * mossK} fill="#8FD14F" stroke={INK} strokeWidth={4} />
+              <circle key={i} cx={BX0 + 50 + i * 85 + hash(i + 5) * 20} cy={level - 4 + Math.sin(t * 2 + i) * 2} r={12 * mossK} fill="#8FD14F" />
             ))}
 
             {/* cờ cắm trên mép bát */}
             {t >= T_FISH + 0.6 && (
               <g transform={`translate(690 1250) scale(1 ${Math.min(1.05, flagK)}) translate(-690 -1250)`}>
-                <line x1={690} y1={1250} x2={690} y2={1085} stroke={INK} strokeWidth={9} strokeLinecap="round" />
-                <path d={`M 690 1090 L 760 1112 L 690 1136 Z`} fill="#E2492F" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <line x1={690} y1={1250} x2={690} y2={1085} stroke="#2A2F4F" strokeWidth={9} strokeLinecap="round" />
+                <path d={`M 690 1090 L 760 1112 L 690 1136 Z`} fill="#E2492F" />
               </g>
             )}
 
@@ -374,16 +372,16 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
             const vy = -360 - hash(i + 2) * 240;
             const x = 790 + vx * tau;
             const y = level + vy * tau + 1100 * tau * tau;
-            return <circle key={i} cx={x} cy={y} r={9 - tau * 6} fill="#9BD6F0" stroke={INK} strokeWidth={3} />;
+            return <circle key={i} cx={x} cy={y} r={9 - tau * 6} fill="#9BD6F0" />;
           })}
 
           {/* tủ dưới bồn */}
           <rect x={-200} y={1500} width={1480} height={500} fill="#D9A066" />
-          <line x1={-200} x2={1280} y1={1500} y2={1500} stroke={INK} strokeWidth={8} />
-          <rect x={150} y={1500} width={780} height={420} fill="#E8B77F" stroke={INK} strokeWidth={8} />
-          <line x1={540} x2={540} y1={1500} y2={1920} stroke={INK} strokeWidth={8} />
-          <rect x={500} y={1560} width={14} height={90} rx={6} fill="#C9CED6" stroke={INK} strokeWidth={5} />
-          <rect x={566} y={1560} width={14} height={90} rx={6} fill="#C9CED6" stroke={INK} strokeWidth={5} />
+          <line x1={-200} x2={1280} y1={1500} y2={1500} />
+          <rect x={150} y={1500} width={780} height={420} fill="#E8B77F" />
+          <line x1={540} x2={540} y1={1500} y2={1920} />
+          <rect x={500} y={1560} width={14} height={90} rx={6} fill="#9FB1C8" />
+          <rect x={566} y={1560} width={14} height={90} rx={6} fill="#9FB1C8" />
 
           {/* đêm: phủ tối nhẹ toàn cảnh */}
           <rect x={-200} y={-200} width={1480} height={2400} fill="#1B2050" opacity={dayAmbient} />

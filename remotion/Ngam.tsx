@@ -249,7 +249,7 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
           <clipPath id="ng-cua"><rect x={600} y={560} width={420} height={320} /></clipPath>
-          <clipPath id="ng-bon"><rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} /></clipPath>
+          <clipPath id="ng-bon"><path d="M 190 1000 H 890 V 1390 Q 890 1450 830 1450 H 250 Q 190 1450 190 1390 Z" /></clipPath>
         </defs>
         <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 1250) scale(1.1) translate(-540 -1250)`}>
           {/* tường kem + gạch ốp be (subway) */}
@@ -333,8 +333,8 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           </g>
 
           {/* bồn đá/sứ kem lõm xuống mặt bàn */}
-          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#9FB1C2" />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#DCE5EC" />
+          <path d="M 150 1000 H 930 V 1420 Q 930 1500 850 1500 H 230 Q 150 1500 150 1420 Z" fill="#9FB1C2" />
+          <path d="M 190 1000 H 890 V 1390 Q 890 1450 830 1450 H 250 Q 190 1450 190 1390 Z" fill="#DCE5EC" />
           <circle cx={540} cy={BY1 - 22} r={26} fill="#C9A365" />
           <circle cx={540} cy={BY1 - 22} r={16} fill="#9C7B45" />
 

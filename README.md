@@ -54,3 +54,11 @@ Máy yếu hoặc render chậm: đặt biến môi trường trước khi chạ
 Âm thanh: `stills.mjs`/`render.mjs` đọc `public/sfx/*.wav`, `public/sfx/cues-<id>.json` và `public/sfx/volumes.json` (phòng âm thanh tạo bằng `python make_sfx.py`).
 
 Mã nguồn hình: `remotion/Episode.tsx` (dựng tập từ `episodes/<id>.json`), `remotion/lib/` (nhân vật, hành động, đạo cụ, bối cảnh, hiệu ứng, âm thanh).
+
+## Dashboard đăng video (local)
+
+```powershell
+python dashboard.py            # mở http://localhost:8000, chỉ lắng nghe 127.0.0.1
+```
+
+Hiện các tập chưa đăng trong `episodes/` (tập `xong` lên trước): xem `out/<id>.mp4`, bấm vào từng dòng của `posts/<id>.md` để copy (tiêu đề, mô tả, hashtag, comment ghim), tải mp4, "Tạo video" (gọi `node render.mjs`), và "Đã đăng" để ghi `ngay_dang` + nền tảng vào `analytics/log.csv` và đổi status tập thành `da-dang`. Chỉ dùng thư viện chuẩn của Python.

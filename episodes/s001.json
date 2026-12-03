@@ -1,0 +1,482 @@
+{
+  "id": "s001",
+  "status": "kich-ban",
+  "format": "short",
+  "title_working": "Keng!",
+  "logline": "Pip phát hiện gõ gáy vào bát inox kêu 'keng' sướng tê người, gõ mạnh dần cho tới cú 'cắc', dán băng giả vờ không sao, rồi vẫn không nhịn được mà gõ thử thêm một cái thật khẽ.",
+  "co_che_hai": [
+    "leo-thang",
+    "the-chat",
+    "im-lang",
+    "hau-qua",
+    "phan-ung"
+  ],
+  "hook_frame": "Pip đang ngả người lấy đà, gáy chĩa thẳng vào miệng bát inox sáng loáng còn nửa vòng sóng đang lan quanh mép bát, mắt nhắm cười toe, một góc băng cá nhân màu cam viền đen ló ra sau gáy: thấy ngay một quả trứng vừa gõ và sắp gõ nữa.",
+  "duration_s": 10.5,
+  "loop": true,
+  "cast": [
+    "pip"
+  ],
+  "bg": "bep-ngay",
+  "beats": [
+    {
+      "t": 0.0,
+      "dur": 0.5,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "suong-nham-mat",
+      "params": {
+        "goc_tu": -14,
+        "goc_den": -22,
+        "stretch": 1.15,
+        "cham": null,
+        "ma_hong": 1
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "song-keng",
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "phong-bep-ngay"
+      ],
+      "camera": "tinh",
+      "note": "HOOK. Pip quay 3/4 về trái, đã đang ngả dở (-14 độ, tiếp nối cú bật ra sau tink ở khung cuối) và kéo tới đỉnh lấy đà -22 độ ở t=0.4. Gáy (phía trên-phải thân) chĩa vào mép bát inox ở [700,1250] (miệng bát y~1080). Băng cá nhân dán đúng điểm gáy sẽ chạm bát: màu cam #E8935A, gạc giữa trắng #FFFFFF có chấm lỗ, viền đen 8px. Băng nằm phía sau mép thân nên chỉ lộ một góc nhưng tương phản rõ: đây là một phần hook ('quả trứng này từng bị gì rồi'). Quanh mép bát còn nửa vòng sóng dày của cú tink đang lan dở (song-keng do_day 'day', trạng thái tiếp nối khung cuối), mờ hết ở t=0.4. Bụi nắng trôi, vệt sáng lướt trên bát: chuyển động nền phải có sẵn để cú đứng hình sau này đọc được."
+    },
+    {
+      "t": 0.5,
+      "dur": 0.9,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "suong-nham-mat",
+      "params": {
+        "goc_den": -22,
+        "cham": "keng",
+        "t_cham": 0.6,
+        "squash": 0.85,
+        "rung_thach": 1,
+        "ma_hong": 1
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": [
+        500,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "song-keng",
+        "rung-thach",
+        "bat-rung",
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "keng-nhe"
+      ],
+      "camera": "tinh",
+      "note": "Keng 1 (THIẾT LẬP). Gáy (chỗ dán băng) chạm mép bát ở t=0.6, Pip bẹp 0.85 rồi bung. bat-rung {bien_do: 1, nay_px: 0}: bát lắc 2-3 nhịp. song-keng {so_vong: 2, do_day: 'vua'} lan từ điểm chạm. rung-thach {bien_do: 1}: Pip rung tắt dần ~0.5s, mặt sướng, má hồng. Tắt tiếng vẫn thấy: chạm, bát rung, sóng lan, Pip rung sướng."
+    },
+    {
+      "t": 1.4,
+      "dur": 1.4,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "suong-nham-mat",
+      "params": {
+        "goc_den": -30,
+        "cham": "keng",
+        "t_cham": 1.8,
+        "squash": 0.75,
+        "rung_thach": 2,
+        "ma_hong": 2,
+        "lim_dim": true
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": [
+        500,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "song-keng",
+        "rung-thach",
+        "bat-rung",
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "keng-to"
+      ],
+      "camera": "rung-nhe",
+      "note": "Keng 2 (LẶP LẠI, to hơn). Bật ra từ cú 1 thành lấy đà sâu hơn (-30 độ), chạm ở t=1.8. bat-rung {bien_do: 2, nay_px: 15}: bát nảy khỏi mặt bếp. song-keng {so_vong: 4, do_day: 'day'} lan gần hết khung, đẩy bụi nắng dạt ra. rung-thach {bien_do: 2}, mặt sướng lim dim (tham số của suong-nham-mat), má hồng đậm. Hai cú gõ xong trước t=2.8."
+    },
+    {
+      "t": 2.8,
+      "dur": 0.5,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "mim",
+      "params": {
+        "goc_den": -40,
+        "stretch": 1.3,
+        "giu_dinh_s": 0.15,
+        "cham": null
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": [
+        440,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "keo-cang"
+      ],
+      "camera": "tinh",
+      "note": "Lấy đà lần 3 to nhất: ngả -40 độ, kéo dài 1.3, chân miết lùi, mặt mim (lông mày nhíu, môi mím). Giữ 0.15s ở đỉnh. Khán giả chờ cú keng to nhất."
+    },
+    {
+      "t": 3.3,
+      "dur": 0.3,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "suong-nham-mat",
+      "params": {
+        "cham": "cac",
+        "t_cham": 3.3,
+        "squash": 1.0,
+        "rung_thach": 0
+      },
+      "pos": [
+        500,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan",
+        "vet-nut"
+      ],
+      "fx": [
+        "dung-hinh"
+      ],
+      "sfx": [
+        "cac",
+        "cat-am-nen"
+      ],
+      "camera": "tinh",
+      "note": "Cú 3 (PHÁ VỠ). Chạm ở t=3.3, đúng chỗ dán băng: KHÔNG bẹp, KHÔNG bung, KHÔNG sóng, bát đứng im. dung-hinh: bụi nắng dừng giữa không trung, vệt sáng trên bát dừng, Pip đông cứng ở tư thế chạm, mặt vẫn đang sướng. Âm nền cắt phụt cùng 'cắc' khô. Trong 0.3s đứng hình, vet-nut lan ra từ điểm chạm (từ dưới mép băng ra ngoài) theo 3 nhánh zigzag hoạt hình, do_dai 0 -> 1. Không lòng đỏ, không mặt đau."
+    },
+    {
+      "t": 3.6,
+      "dur": 0.6,
+      "who": "pip",
+      "action": "dao-mat",
+      "expr": "chet-lang",
+      "params": {
+        "keyframes": [],
+        "chuyen_expr_tu": "suong-nham-mat",
+        "nac": 3
+      },
+      "pos": [
+        500,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan",
+        "vet-nut"
+      ],
+      "fx": [
+        "dung-hinh"
+      ],
+      "sfx": [
+        "bang-bat"
+      ],
+      "camera": "cat-can-1.6x",
+      "note": "IM LẶNG 0.6s. Cắt sang cận 1.6x tâm [560,1050]. Thế giới vẫn đứng hình. Ở t=3.6-3.75 vết nứt đẩy miếng băng bật khỏi gáy một cú (0.15s, kèm 'póc' rất khẽ ở 3.6 rồi lặng hẳn), băng bay theo một đường cung đơn giản qua trên đầu Pip, đáp ngửa mặt dính lên mặt bếp ở [330,1250] lúc t=4.1. Lộ trọn vết nứt dưới băng. Mặt Pip trong lúc đó: nụ cười tắt dần 3 nấc thành nét thẳng, mắt vẫn nhắm. Khoảng lặng có thứ để xem: băng bay, nụ cười tắt."
+    },
+    {
+      "t": 4.2,
+      "dur": 1.2,
+      "who": "pip",
+      "action": "dao-mat",
+      "expr": "chet-lang",
+      "params": {
+        "keyframes": [
+          [
+            4.3,
+            "mo-mat"
+          ],
+          [
+            4.4,
+            "nhin-bang-duoi-trai"
+          ],
+          [
+            4.9,
+            "nhin-bat-phai"
+          ]
+        ]
+      },
+      "pos": [
+        500,
+        1250
+      ],
+      "to": [
+        480,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan",
+        "vet-nut"
+      ],
+      "fx": [
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "bang-dap-dat"
+      ],
+      "camera": "cat-can-1.6x",
+      "note": "Thế giới chạy lại (bụi nắng trôi tiếp, không có âm nền). Pip mở mắt, mặt chết lặng, gỡ gáy khỏi bát. Hai lần nhìn: (1) xuống miếng băng nằm ngửa trên mặt bếp; (2) sang bát: bát nguyên vẹn, sáng bóng, lap-lanh-bat lóe một tia đúng lúc Pip nhìn (t=5.0). Giữ mặt chết lặng 0.3s sau tia lóe."
+    },
+    {
+      "t": 5.4,
+      "dur": 1.6,
+      "who": "pip",
+      "action": "lan-dan-bang",
+      "expr": "hoang",
+      "params": {
+        "hoang_s": 0.25,
+        "t_de_bang": 6.2,
+        "squash_de": 0.6,
+        "t_bung": 6.5,
+        "expr_khi_lan": "mim"
+      },
+      "pos": [
+        480,
+        1250
+      ],
+      "to": [
+        470,
+        1250
+      ],
+      "props": [
+        "bang-ca-nhan",
+        "vet-nut"
+      ],
+      "fx": [],
+      "sfx": [
+        "giat-minh",
+        "lan-loop",
+        "dinh-bang",
+        "boing-bung"
+      ],
+      "camera": "cat-rong",
+      "note": "Cắt về khung rộng (y như khung đầu). 0.25s đầu: hoảng (mắt to gấp đôi, thân co squash 0.8, mắt chốt vào miếng băng). Rồi lăn về trái tới [330,1250], lộn ngược sao cho đúng chỗ gáy đè lên băng ở t=6.2 (bẹp 0.6, mặt mim nhắm tịt cầu may), bung dậy ở t=6.5 với băng đã dính lại đúng vị trí cũ; cú bung cao su làm các đoạn nứt thò ngoài băng khép lại (vet-nut do_dai 1 -> 0, chỉ còn dưới băng). Kết thúc beat Pip đã nảy về gần chỗ cũ."
+    },
+    {
+      "t": 7.0,
+      "dur": 1.0,
+      "who": "pip",
+      "action": "nhun-nhay",
+      "expr": "gia-vo-khong-sao",
+      "params": {
+        "so_buoc": 2,
+        "huong": "tai-cho"
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": [
+        470,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "bui-nang",
+        "lap-lanh-bat",
+        "giot-mo-hoi"
+      ],
+      "sfx": [
+        "phong-bep-ngay",
+        "huyt-sao-gia-vo"
+      ],
+      "camera": "tinh",
+      "note": "Giả vờ không sao. Đúng lúc Pip nhoẻn nụ cười gượng (t=7.0) thì âm nền quay lại như 'mọi thứ bình thường'. Nhún nhảy tại chỗ 2 nhịp, mắt lim dim ngó trần, huýt sáo lạc điệu, giọt mồ hôi trượt má và rơi ở t=7.8. Không nhìn bát."
+    },
+    {
+      "t": 8.0,
+      "dur": 1.2,
+      "who": "pip",
+      "action": "dao-mat",
+      "expr": "to-mo",
+      "params": {
+        "keyframes": [
+          [
+            8.0,
+            "nhin-bat-phai"
+          ],
+          [
+            8.2,
+            "nhin-khan-gia"
+          ],
+          [
+            8.4,
+            "nhin-bat-phai"
+          ]
+        ],
+        "kem_lay_da": {
+          "action": "lay-da-go",
+          "goc_den": -5,
+          "tu_t": 8.6,
+          "cham": null,
+          "nhich_nac": 3
+        }
+      },
+      "pos": [
+        470,
+        1250
+      ],
+      "to": [
+        495,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "phong-bep-ngay",
+        "liec-tick",
+        "keo-cang-nho"
+      ],
+      "camera": "tinh",
+      "note": "Liếc + nhích. Liếc bát -> nhìn khán giả cười gượng -> liếc bát lần nữa, mắt dính lại, lông mày nhướng (8.0-8.6). Rồi lấy đà tí hon -5 độ (lay-da-go góc nhỏ, so với -22/-30/-40 trước đó), nhích gáy về phía mép bát 3 nấc giật cục, mặt chuyển sang mim (8.6-9.2)."
+    },
+    {
+      "t": 9.2,
+      "dur": 0.3,
+      "who": "pip",
+      "action": "dao-mat",
+      "expr": "mim",
+      "params": {
+        "keyframes": [],
+        "khe_ho_px": 14,
+        "run_khe": true
+      },
+      "pos": [
+        495,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "bui-nang"
+      ],
+      "sfx": [],
+      "camera": "tinh",
+      "note": "IM LẶNG 0.3s. Gáy dừng cách mép bát 14px: khe hở thấy rõ trên điện thoại. Âm nền tắt. Thế giới không đứng hình (khác cú cắc), chỉ Pip nín thở, run khẽ; một hạt bụi nắng trôi lọt qua khe."
+    },
+    {
+      "t": 9.5,
+      "dur": 1.0,
+      "who": "pip",
+      "action": "lay-da-go",
+      "expr": "suong-nham-mat",
+      "params": {
+        "cham": "khe",
+        "t_cham": 9.5,
+        "squash": 0.95,
+        "rung_thach": 0.5,
+        "ma_hong": 2,
+        "bat_ra_tu_t": 10.3,
+        "goc_cuoi": -12
+      },
+      "pos": [
+        500,
+        1250
+      ],
+      "to": [
+        470,
+        1250
+      ],
+      "props": [
+        "bat-inox",
+        "bang-ca-nhan"
+      ],
+      "fx": [
+        "song-keng",
+        "rung-thach",
+        "bui-nang",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "tink",
+        "phong-bep-ngay"
+      ],
+      "camera": "tinh",
+      "note": "PUNCHLINE 'tink'. Chạm cực khẽ ở t=9.5. Bát không rung. song-keng {so_vong: 1, do_day: 'day'}: một vòng sóng dày, rõ trên điện thoại, lan chậm. Mặt Pip tan chảy thành suong-nham-mat mức cao nhất: mắt nhắm cong, miệng cười ngoác, má hồng đậm, rung thạch nhẹ. Giữ khung này 0.8s (khoảnh khắc chụp màn hình). Để lửng: không có gì xảy ra với băng, khán giả tự hỏi. t=10.3-10.5: Pip bắt đầu bật ra khỏi bát về tư thế lấy đà, tới -12 độ ở khung cuối. Room tone fade-in 0.1s cuối để khớp khung 0."
+    }
+  ],
+  "punchline": "Vừa nứt gáy, dán băng, giả vờ không sao, Pip vẫn không nhịn được: gõ thử một cái 'tink' cực khẽ, và mặt lại sướng hơn cả cú đầu tiên.",
+  "loop_note": "Khung cuối (10.5s): Pip vừa bật khỏi bát sau tink, ngả -12 độ, mặt suong-nham-mat, băng ở gáy, vòng sóng tink dày đang lan được ~1s. Khung đầu (0.0s): Pip ngả -14 độ tiếp tục về -22, cùng mặt, cùng băng, nửa vòng sóng tink lan tiếp từ đúng bán kính của khung cuối rồi mờ hết ở 0.4s. Như vậy không có cú giật 22 độ: góc chỉ đi tiếp 2 độ, sóng chỉ lan tiếp. Đọc khi tắt tiếng: 'bát vừa bị gõ, trứng đang lấy đà gõ tiếp', tức tink sướng quá nên Pip quay lại gõ mạnh, không bao giờ chừa. Giữ không lệch: (1) song-keng tính bán kính theo thời gian kể từ cú chạm, cho phép cú chạm ở t âm (t_cham = -1.0 ở khung đầu) để nối liền. (2) bang-ca-nhan là sprite gắn toạ độ cục bộ cố định trên thân Pip, đúng điểm chạm bát; có mặt mọi khung trừ 3.6-6.2 (bật ra, nằm trên mặt bếp, được dán lại đúng chỗ). Miếng băng rơi chính là miếng được dán lại nên mặt bếp khung cuối không có băng thừa. (3) vet-nut khép về chỉ còn dưới băng ở 6.5, khung đầu không thấy nứt. (4) Bát đứng yên ở [700,1250] từ 8.0 tới hết. Pip ở x 470-500 cả hai đầu. Camera rộng, tĩnh. (5) Bụi nắng và vệt lấp lánh theo hàm tuần hoàn chu kỳ 10.5s.",
+  "review": {
+    "bien_tap_hai": {
+      "vong": 2,
+      "ket_luan": "CHO DỰNG",
+      "ghi_chu_hoat_hoa": [
+        "Hoảng 0.25s trùng lúc cắt sang khung rộng: kiểm tra bằng ảnh tĩnh, không đọc được thì nới lên 0.35s (lấy bớt từ đoạn lăn).",
+        "Vết nứt ở khung rộng (3.3–3.6s) dày ít nhất bằng viền 8px.",
+        "Cận 1.6x tâm [560,1050] chỉ thấy x 222–897, y 450–1650: đường cung băng bay phải nằm trong vùng này.",
+        "Vết nứt khép lại ngay trong khung bẹp/bung khi dán băng, không khép chậm.",
+        "6.5–7.0s: Pip về chỗ cũ bằng spring nảy, không trượt thẳng.",
+        "Sprite băng có trạng thái 'đang bay' tách khỏi thân từ 3.6s."
+      ]
+    },
+    "kiem_tra_hinh": null,
+    "nguoi_dung": null
+  }
+}

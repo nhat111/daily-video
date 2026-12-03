@@ -230,7 +230,7 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
 
   // giọt nước từ vòi
   const dripPhase = (t % 1.0) / 1.0;
-  const dripY = 1010 + 380 * dripPhase * dripPhase;
+  const dripY = 935 + 450 * dripPhase * dripPhase;
   const dripOn = t < T_BOOM1 && dripPhase < 0.9;
 
   // cá và cờ
@@ -265,8 +265,8 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           ))}
           <line x1={-200} x2={1280} y1={960} y2={960} />
 
-          {/* cửa sổ */}
-          <g>
+          {/* cửa sổ (dời sang phải, tránh vòi) */}
+          <g transform="translate(570 -90)">
             <rect x={70} y={620} width={370} height={280} rx={14} fill={sky} />
             <g clipPath="url(#ng-cua)">
               {(1 - nightK) > 0.05 && (
@@ -288,19 +288,38 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           </g>
 
           {/* đồng hồ đếm ngược */}
-          <g transform={`translate(840 690) scale(${timerPop}) translate(-840 -690)`}>
+          <g transform={`translate(-600 0) translate(840 690) scale(${timerPop}) translate(-840 -690)`}>
             <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" />
             <rect x={705} y={645} width={270} height={90} rx={12} fill={blink ? "#5A1F1F" : "#1B1B21"} />
             <text x={840} y={716} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={84}
               fill={t >= T_NIGHT && t < T_LAND + 0.1 ? "#FF5A4A" : "#7CFFB2"}>{timerText(t)}</text>
           </g>
 
-          {/* vòi nước */}
+          {/* mặt bàn đá hai bên bồn + đồ rửa bát */}
+          <rect x={-200} y={1000} width={350} height={500} fill="#C9946A" />
+          <rect x={-200} y={1000} width={350} height={26} fill="#E2B88E" />
+          <rect x={930} y={1000} width={350} height={500} fill="#C9946A" />
+          <rect x={930} y={1000} width={350} height={26} fill="#E2B88E" />
+          {/* chai nước rửa chén */}
+          <rect x={50} y={880} width={64} height={120} rx={14} fill="#5BC7A5" />
+          <rect x={50} y={880} width={22} height={120} rx={10} fill="#3FA987" />
+          <rect x={72} y={850} width={20} height={34} rx={6} fill="#F2F5F9" />
+          <rect x={72} y={846} width={56} height={12} rx={6} fill="#F2F5F9" />
+          {/* miếng rửa chén */}
+          <rect x={968} y={968} width={96} height={32} rx={8} fill="#F2D24B" />
+          <rect x={968} y={968} width={96} height={12} rx={6} fill="#4FB26A" />
+
+          {/* vòi rửa bát: đế trên mép bồn, cổ cao, vòi cong, tay gạt bên phải */}
           <g>
-            <rect x={760} y={820} width={44} height={170} rx={12} fill="#9FB1C8" />
-            <path d="M 782 840 Q 782 790 730 790 L 590 790 Q 540 790 540 840 L 540 970" fill="none" stroke="#9FB1C8" strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
-            <rect x={522} y={966} width={36} height={22} rx={6} fill="#AEB5BF" />
-            {dripOn && <path d={`M 540 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" />}
+            <rect x={496} y={968} width={88} height={34} rx={10} fill="#8FA2BA" />
+            <rect x={512} y={830} width={56} height={146} rx={14} fill="#B7C4D6" />
+            <rect x={512} y={830} width={20} height={146} rx={10} fill="#DDE6F0" />
+            <path d="M 540 850 L 540 800 Q 540 760 500 760 L 450 760 Q 410 760 410 800 L 410 905" fill="none" stroke="#B7C4D6" strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 540 850 L 540 800 Q 540 760 500 760 L 450 760 Q 410 760 410 800 L 410 905" fill="none" stroke="#DDE6F0" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" transform="translate(-10 -8)" />
+            <rect x={388} y={900} width={44} height={26} rx={8} fill="#8FA2BA" />
+            <line x1={566} y1={880} x2={654} y2={840} stroke="#8FA2BA" strokeWidth={22} strokeLinecap="round" />
+            <circle cx={656} cy={839} r={15} fill="#B7C4D6" />
+            {dripOn && <path d={`M 410 ${dripY - 14} q 9 14 0 22 q -9 -8 0 -22 Z`} fill="#8CCBEA" />}
           </g>
 
           {/* bồn inox */}

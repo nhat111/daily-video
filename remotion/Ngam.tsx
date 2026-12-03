@@ -335,7 +335,6 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           {/* bồn đá/sứ kem lõm xuống mặt bàn */}
           <rect x={150} y={1000} width={780} height={500} rx={36} fill="#9FB1C2" />
           <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#DCE5EC" />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={46} rx={20} fill="#B9C7D4" opacity={0.8} />
           <circle cx={540} cy={BY1 - 22} r={26} fill="#C9A365" />
           <circle cx={540} cy={BY1 - 22} r={16} fill="#9C7B45" />
 

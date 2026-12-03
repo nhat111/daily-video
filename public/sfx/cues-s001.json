@@ -1,0 +1,141 @@
+{
+  "episode": "s001",
+  "fps": 30,
+  "cues": [
+    {
+      "sfx": "phong-bep-ngay",
+      "t": 0.0,
+      "until": 3.3,
+      "offset": "t",
+      "note": "loop, offset theo thời gian tập",
+      "frame": 0,
+      "until_frame": 99
+    },
+    {
+      "sfx": "keng-nhe",
+      "t": 0.6,
+      "frame": 18
+    },
+    {
+      "sfx": "keng-to",
+      "t": 1.8,
+      "frame": 54
+    },
+    {
+      "sfx": "keo-cang",
+      "t": 2.8,
+      "note": "file 0.5s, kết thúc đúng 3.3",
+      "frame": 84
+    },
+    {
+      "sfx": "cac",
+      "t": 3.3,
+      "frame": 99
+    },
+    {
+      "sfx": "cat-am-nen",
+      "t": 3.3,
+      "note": "cắt phụt nền cùng frame với cac",
+      "frame": 99
+    },
+    {
+      "sfx": "bang-bat",
+      "t": 3.6,
+      "frame": 108
+    },
+    {
+      "sfx": "bang-dap-dat",
+      "t": 4.1,
+      "note": "băng đáp lúc 4.1 (trong beat 3.6 dù kịch bản ghi sfx ở beat 4.2)",
+      "frame": 123
+    },
+    {
+      "sfx": "giat-minh",
+      "t": 5.4,
+      "frame": 162
+    },
+    {
+      "sfx": "lan-loop",
+      "t": 5.65,
+      "until": 6.2,
+      "note": "loop trong lúc lăn",
+      "frame": 170,
+      "until_frame": 186
+    },
+    {
+      "sfx": "dinh-bang",
+      "t": 6.2,
+      "frame": 186
+    },
+    {
+      "sfx": "boing-bung",
+      "t": 6.5,
+      "frame": 195
+    },
+    {
+      "sfx": "phong-bep-ngay",
+      "t": 7.0,
+      "until": 9.2,
+      "offset": "t",
+      "note": "vào lại đột ngột (không fade) đúng lúc cười gượng",
+      "frame": 210,
+      "until_frame": 276
+    },
+    {
+      "sfx": "huyt-sao-gia-vo",
+      "t": 7.0,
+      "frame": 210
+    },
+    {
+      "sfx": "liec-tick",
+      "t": 8.0,
+      "frame": 240
+    },
+    {
+      "sfx": "liec-tick",
+      "t": 8.2,
+      "frame": 246
+    },
+    {
+      "sfx": "liec-tick",
+      "t": 8.4,
+      "frame": 252
+    },
+    {
+      "sfx": "keo-cang-nho",
+      "t": 8.6,
+      "frame": 258
+    },
+    {
+      "sfx": "keo-cang-nho",
+      "t": 8.8,
+      "frame": 264
+    },
+    {
+      "sfx": "keo-cang-nho",
+      "t": 9.0,
+      "frame": 270
+    },
+    {
+      "sfx": "cat-am-nen",
+      "t": 9.2,
+      "note": "im lặng 0.3s trước punchline",
+      "frame": 276
+    },
+    {
+      "sfx": "tink",
+      "t": 9.5,
+      "frame": 285
+    },
+    {
+      "sfx": "phong-bep-ngay",
+      "t": 10.4,
+      "until": 10.5,
+      "offset": "t",
+      "fade_in": 0.1,
+      "note": "nền fade-in 0.1s cuối để nối khung 0; KHÔNG bật nền ở 9.5 để tink đứng một mình",
+      "frame": 312,
+      "until_frame": 315
+    }
+  ]
+}

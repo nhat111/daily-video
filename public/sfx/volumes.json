@@ -1,0 +1,237 @@
+{
+  "_doc": "db = dB cộng thêm khi trộn; gain = hệ số tuyến tính cho <Audio volume>. File đã chuẩn hóa đỉnh -1 dBFS. Trộn xong chuẩn hóa cả tập về ~-14 LUFS.",
+  "sfx": {
+    "phong-bep-ngay": {
+      "db": -20,
+      "gain": 0.1,
+      "loop": true,
+      "cue": false,
+      "dur_s": 10.5,
+      "note": "âm nền bếp ban ngày, loop 10.5s liền mạch; phát với offset = thời gian tập để qua các lần cắt/loop không lệch"
+    },
+    "keng-nhe": {
+      "db": -4,
+      "gain": 0.631,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.3,
+      "note": "keng 1, bát inox, vừa"
+    },
+    "keng-to": {
+      "db": 0,
+      "gain": 1.0,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.5,
+      "note": "keng 2, to nhất tập"
+    },
+    "tink": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.9,
+      "note": "punchline: nhỏ nhưng phải nghe rõ, âm nền đang tắt"
+    },
+    "cac": {
+      "db": -2,
+      "gain": 0.7943,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.14,
+      "note": "cú nứt, khô, rõ"
+    },
+    "keo-cang": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.5,
+      "note": "lấy đà lần 3, cao su căng"
+    },
+    "keo-cang-nho": {
+      "db": -14,
+      "gain": 0.1995,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.12,
+      "note": "một nấc nhích, đặt 3 lần"
+    },
+    "bang-bat": {
+      "db": -16,
+      "gain": 0.1585,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.16,
+      "note": "'póc' rất khẽ khi băng bật khỏi gáy"
+    },
+    "bang-dap-dat": {
+      "db": -13,
+      "gain": 0.2239,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.18,
+      "note": "băng đáp xuống mặt bếp"
+    },
+    "giat-minh": {
+      "db": -10,
+      "gain": 0.3162,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.32,
+      "note": "hoảng khi thấy miếng băng"
+    },
+    "lan-loop": {
+      "db": -12,
+      "gain": 0.2512,
+      "loop": true,
+      "cue": false,
+      "dur_s": 0.6,
+      "note": "lăn trên mặt bếp, loop 0.6s"
+    },
+    "dinh-bang": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.2,
+      "note": "gáy đè dính băng"
+    },
+    "boing-bung": {
+      "db": -6,
+      "gain": 0.5012,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.55,
+      "note": "bung dậy cao su"
+    },
+    "huyt-sao-gia-vo": {
+      "db": -12,
+      "gain": 0.2512,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.0,
+      "note": "huýt sáo lạc điệu, giả vờ"
+    },
+    "liec-tick": {
+      "db": -15,
+      "gain": 0.1778,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.04,
+      "note": "tick mắt liếc, đặt 3 lần"
+    },
+    "cat-am-nen": {
+      "db": 0,
+      "gain": 1.0,
+      "loop": false,
+      "cue": true,
+      "dur_s": 0.0333,
+      "note": "LỆNH: cắt phụt âm nền (và mọi loop) tại frame này; file chỉ là 1 frame im lặng"
+    },
+    "pop": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.12,
+      "note": ""
+    },
+    "boing": {
+      "db": -6,
+      "gain": 0.5012,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.8,
+      "note": ""
+    },
+    "whoosh": {
+      "db": -9,
+      "gain": 0.3548,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.5,
+      "note": ""
+    },
+    "bonk": {
+      "db": -4,
+      "gain": 0.631,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.3,
+      "note": ""
+    },
+    "crack": {
+      "db": -3,
+      "gain": 0.7079,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.3,
+      "note": "vỏ trứng nứt hoạt hình, to hơn 'cac'"
+    },
+    "sizzle": {
+      "db": -14,
+      "gain": 0.1995,
+      "loop": true,
+      "cue": false,
+      "dur_s": 3.0,
+      "note": "chảo nóng, loop 3s"
+    },
+    "ding": {
+      "db": -2,
+      "gain": 0.7943,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.6,
+      "note": "ÂM HIỆU KÊNH: máy nướng, cả bếp giật mình"
+    },
+    "spin-loop": {
+      "db": -12,
+      "gain": 0.2512,
+      "loop": true,
+      "cue": false,
+      "dur_s": 1.0,
+      "note": "phới xoay, loop 1s"
+    },
+    "tiptoe": {
+      "db": -14,
+      "gain": 0.1995,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.6,
+      "note": "2 bước rón rén"
+    },
+    "record-scratch": {
+      "db": -5,
+      "gain": 0.5623,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.45,
+      "note": ""
+    },
+    "sting-cang-thang": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.2,
+      "note": ""
+    },
+    "sting-ngo-ngac": {
+      "db": -11,
+      "gain": 0.2818,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.8,
+      "note": ""
+    },
+    "im-lang": {
+      "db": 0,
+      "gain": 1.0,
+      "loop": false,
+      "cue": true,
+      "dur_s": 0.0333,
+      "note": "LỆNH: cắt hết âm (nền + nhạc + loop) tại frame này"
+    }
+  }
+}

@@ -251,7 +251,7 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           <clipPath id="ng-cua"><rect x={600} y={560} width={420} height={320} /></clipPath>
           <clipPath id="ng-bon"><path d="M 190 1000 H 890 V 1390 Q 890 1450 830 1450 H 250 Q 190 1450 190 1390 Z" /></clipPath>
         </defs>
-        <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 1250) scale(1.1) translate(-540 -1250)`}>
+        <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 960) scale(1.5) translate(-540 -1180)`}>
           {/* tường kem + gạch ốp be (subway) */}
           <rect x={-200} y={-200} width={1480} height={2400} fill="#F2E6D2" />
           <rect x={-200} y={960} width={1480} height={560} fill="#CDE2D8" />
@@ -291,14 +291,6 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
             <rect x={1006} y={560} width={14} height={320} fill="#33372F" />
             <rect x={580} y={880} width={460} height={30} rx={8} fill="#F8F0E2" />
             <rect x={580} y={904} width={460} height={8} fill="#E3D5BC" />
-          </g>
-
-          {/* đồng hồ đếm ngược */}
-          <g transform={`translate(-610 0) translate(840 690) scale(${timerPop * 0.85}) translate(-840 -690)`}>
-            <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" />
-            <rect x={705} y={645} width={270} height={90} rx={12} fill={blink ? "#5A1F1F" : "#1B1B21"} />
-            <text x={840} y={716} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={84}
-              fill={t >= T_NIGHT && t < T_LAND + 0.1 ? "#FF5A4A" : "#7CFFB2"}>{timerText(t)}</text>
           </g>
 
           {/* mặt bàn đá kem hai bên bồn */}
@@ -417,6 +409,13 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           {/* đêm: phủ tối nhẹ toàn cảnh */}
           <rect x={-200} y={-200} width={1480} height={2400} fill="#1B2050" opacity={dayAmbient} />
         </g>
+        {/* đồng hồ đếm ngược */}
+          <g transform={`translate(160 650) scale(${timerPop * 0.78}) translate(-840 -690)`}>
+            <rect x={690} y={630} width={300} height={120} rx={20} fill="#2B2B33" />
+            <rect x={705} y={645} width={270} height={90} rx={12} fill={blink ? "#5A1F1F" : "#1B1B21"} />
+            <text x={840} y={716} textAnchor="middle" fontFamily="'Courier New', monospace" fontWeight={900} fontSize={84}
+              fill={t >= T_NIGHT && t < T_LAND + 0.1 ? "#FF5A4A" : "#7CFFB2"}>{timerText(t)}</text>
+          </g>
       </svg>
       <MemeOverlay ep={ep} t={t} />
       <Caption ep={ep} t={t} />

@@ -130,12 +130,12 @@
       "note": "LỆNH: cắt phụt âm nền (và mọi loop) tại frame này; file chỉ là 1 frame im lặng"
     },
     "pop": {
-      "db": -8,
-      "gain": 0.3981,
+      "db": -14,
+      "gain": 0.1995,
       "loop": false,
       "cue": false,
       "dur_s": 0.12,
-      "note": ""
+      "note": "giọt nước / cá trồi"
     },
     "boing": {
       "db": -6,
@@ -232,6 +232,46 @@
       "cue": true,
       "dur_s": 0.0333,
       "note": "LỆNH: cắt hết âm (nền + nhạc + loop) tại frame này"
+    },
+    "tick-nhanh": {
+      "db": -12,
+      "gain": 0.2512,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.6,
+      "note": "s002: kim đồng hồ chạy vù"
+    },
+    "nuoc-dang": {
+      "db": -10,
+      "gain": 0.3162,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.6,
+      "note": "s002: nước dâng"
+    },
+    "ngay-bat": {
+      "db": -10,
+      "gain": 0.3162,
+      "loop": false,
+      "cue": false,
+      "dur_s": 2.0,
+      "note": "s002: bát ngáy ban đêm"
+    },
+    "voice-bat-hm": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.55,
+      "note": "s002: giọng Bát 'hmm'"
+    },
+    "bom-nuoc": {
+      "db": -4,
+      "gain": 0.631,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.7,
+      "note": "s002: bát mới rơi bõm"
     },
     "meme-boom": {
       "db": -3,

@@ -34,6 +34,13 @@ FPS = 30
 # "loop": phát lặp; "cue": tên điều khiển, không phải âm (file là khoảng lặng).
 # ---------------------------------------------------------------------------
 VOLUME = {
+    "pop": {"db": -14, "note": "giọt nước / cá trồi"},
+    "ding": {"db": -12, "note": "s002 hết giờ"},
+    "tick-nhanh": {"db": -12, "note": "s002: kim đồng hồ chạy vù"},
+    "nuoc-dang": {"db": -10, "note": "s002: nước dâng"},
+    "ngay-bat": {"db": -10, "note": "s002: bát ngáy ban đêm"},
+    "voice-bat-hm": {"db": -8, "note": "s002: giọng Bát 'hmm'"},
+    "bom-nuoc": {"db": -4, "note": "s002: bát mới rơi bõm"},
     "meme-boom": {"db": -3, "note": "cú đập khi nứt, trùng frame với cắc"},
     "meme-bruh": {"db": -6, "note": "bruh sau khi nứt, trong lúc đứng hình"},
     "meme-rimshot": {"db": -8, "note": "ba-dum-tss chốt punchline"},
@@ -55,7 +62,7 @@ VOLUME = {
     "liec-tick":       {"db": -15, "note": "tick mắt liếc, đặt 3 lần"},
     "cat-am-nen":      {"db": 0, "cue": True, "note": "LỆNH: cắt phụt âm nền (và mọi loop) tại frame này; file chỉ là 1 frame im lặng"},
     # --- thư viện cơ bản dùng cho các tập sau ---
-    "pop":              {"db": -8},
+    
     "boing":            {"db": -6},
     "whoosh":           {"db": -9},
     "bonk":             {"db": -4},
@@ -707,6 +714,73 @@ def meme_rimshot():
 
 
 # ---------------------------------------------------------------------------
+# s002 "Just 5 Minutes": nước, kim đồng hồ, ngáy, giọng Bát
+# ---------------------------------------------------------------------------
+
+def tick_nhanh():
+    """Kim đồng hồ chạy vù: chuỗi tách khô, dày dần, 1.6s."""
+    r = rng("tick-nhanh")
+    y = np.zeros(int(1.6 * SR))
+    t_at, gap = 0.0, 0.18
+    while t_at < 1.5:
+        c = fft_filter(r.standard_normal(int(0.02 * SR)), lo=1500, hi=7000) * env_ad(tline(0.02), 0.0003, 0.004)
+        place(y, c, t_at)
+        gap = max(0.03, gap * 0.9)
+        t_at += gap
+    return fade(y, 0.0005, 0.03)
+
+
+def nuoc_dang():
+    """Nước dâng ục ục: nhiễu lọc dải tăng dần + bọt 'bóc', 1.6s."""
+    r = rng("nuoc-dang")
+    dur = 1.6
+    t = tline(dur)
+    n = fft_filter(r.standard_normal(len(t)), lo=200, hi=1800)
+    y = n * (0.3 + 0.7 * t / dur)
+    for _ in range(14):
+        at = r.uniform(0.05, dur - 0.15)
+        tt = tline(0.08)
+        f = r.uniform(300, 900)
+        place(y, np.sin(sweep(tt, f, f * 2.2)) * env_ad(tt, 0.001, 0.02) * 0.9, at)
+    return fade(y * np.sin(np.pi * np.minimum(t / dur, 1) * 0.5 + 0.1), 0.01, 0.1)
+
+
+def ngay_bat():
+    """Ngáy: hai nhịp hít (rít nhẹ) - thở ra (rền trầm), 2.0s."""
+    r = rng("ngay-bat")
+    y = np.zeros(int(2.0 * SR))
+    for at in (0.0, 1.0):
+        ti = tline(0.45)
+        inh = fft_filter(r.standard_normal(len(ti)), lo=300, hi=1800) * np.sin(np.pi * ti / 0.45) ** 2
+        place(y, inh * 0.5, at)
+        te = tline(0.5)
+        f = 70 + 15 * np.sin(2 * np.pi * 9 * te)
+        exh = np.sin(phase_of(f)) + 0.5 * np.sin(2 * phase_of(f))
+        exh *= (0.6 + 0.4 * np.sin(2 * np.pi * 22 * te)) * np.sin(np.pi * te / 0.5) ** 1.5
+        place(y, fft_filter(exh, hi=500) * 0.9, at + 0.45)
+    return fade(y, 0.01, 0.05)
+
+
+def voice_bat_hm():
+    """'Hmm' trầm của Bát: nguồn thấp, nguyên âm u, 0.55s."""
+    return pip_syl(0.55, [(0, 105), (0.15, 112), (0.55, 92)], ("u", "o"), vib=0.012, breath=0.1, name="bat-hm")
+
+
+def bom_nuoc():
+    """Bát rơi 'bõm': thụp trầm + tia nước, 0.7s."""
+    r = rng("bom-nuoc")
+    t = tline(0.7)
+    y = np.sin(sweep(t, 220, 70)) * env_ad(t, 0.002, 0.09)
+    y += 0.7 * fft_filter(r.standard_normal(len(t)), lo=500, hi=4000) * env_ad(t, 0.001, 0.12)
+    for _ in range(6):
+        at = r.uniform(0.05, 0.4)
+        tt = tline(0.07)
+        f = r.uniform(500, 1200)
+        place(y, np.sin(sweep(tt, f, f * 1.8)) * env_ad(tt, 0.001, 0.015) * 0.5, at)
+    return fade(y, 0.0005, 0.04)
+
+
+# ---------------------------------------------------------------------------
 
 GENERATORS = {
     "phong-bep-ngay": phong_bep_ngay,
@@ -738,6 +812,11 @@ GENERATORS = {
     "sting-cang-thang": sting_cang_thang,
     "sting-ngo-ngac": sting_ngo_ngac,
     "im-lang": cue_silence,
+    "tick-nhanh": tick_nhanh,
+    "nuoc-dang": nuoc_dang,
+    "ngay-bat": ngay_bat,
+    "voice-bat-hm": voice_bat_hm,
+    "bom-nuoc": bom_nuoc,
     "meme-boom": meme_boom,
     "meme-bruh": meme_bruh,
     "meme-rimshot": meme_rimshot,
@@ -789,6 +868,28 @@ CUES_S001 = [
     {"sfx": "meme-rimshot", "t": 9.75, "note": "ba-dum-tss sau cú tink"},
     {"sfx": "phong-bep-ngay", "t": 10.4, "until": 10.5, "offset": "t", "fade_in": 0.1,
      "note": "nền fade-in 0.1s cuối để nối khung 0; KHÔNG bật nền ở 9.5 để tink đứng một mình"},
+]
+
+
+CUES_S002 = [
+    {"sfx": "phong-bep-ngay", "t": 0.0, "until": 3.8, "offset": "t", "note": "nền bếp, tắt khi vào đêm"},
+    {"sfx": "pop", "t": 0.9, "note": "giọt nước từ vòi"},
+    {"sfx": "pop", "t": 1.9},
+    {"sfx": "tick-nhanh", "t": 2.2},
+    {"sfx": "nuoc-dang", "t": 2.3},
+    {"sfx": "meme-boom", "t": 2.2},
+    {"sfx": "ding", "t": 3.7, "note": "hết giờ 0:00"},
+    {"sfx": "ngay-bat", "t": 4.0},
+    {"sfx": "ngay-bat", "t": 5.0, "note": "nhịp ngáy thứ hai, tắt khi trời sáng"},
+    {"sfx": "phong-bep-ngay", "t": 5.8, "until": 14.9, "note": "nền bếp trở lại khi trời sáng (loop từ đầu file)"},
+    {"sfx": "meme-boom", "t": 5.8},
+    {"sfx": "voice-bat-hm", "t": 6.4},
+    {"sfx": "whoosh", "t": 7.8},
+    {"sfx": "pop", "t": 10.1, "note": "cá trồi lên"},
+    {"sfx": "meme-bruh", "t": 10.6},
+    {"sfx": "voice-bat-hm", "t": 11.4},
+    {"sfx": "bom-nuoc", "t": 13.0, "note": "bát mới chạm nước, kịp lúc bát chạm đáy ~13.05"},
+    {"sfx": "meme-rimshot", "t": 13.5},
 ]
 
 
@@ -867,6 +968,12 @@ def main():
             for c in CUES_S001]
     with open(os.path.join(OUT, "cues-s001.json"), "w", encoding="utf-8") as f:
         json.dump({"episode": "s001", "fps": FPS, "cues": cues}, f, ensure_ascii=False, indent=2)
+
+    c2 = [dict(c, frame=int(round(c["t"] * FPS)),
+               **({"until_frame": int(round(c["until"] * FPS))} if "until" in c else {}))
+          for c in CUES_S002]
+    with open(os.path.join(OUT, "cues-s002.json"), "w", encoding="utf-8") as f:
+        json.dump({"episode": "s002", "fps": FPS, "cues": c2}, f, ensure_ascii=False, indent=2)
 
     print(f"{'tên':<18}{'dài(s)':>8}{'đỉnh dB':>9}{'RMS dB':>8}{'trộn dB':>8}{'RMS khi trộn':>13}")
     for n, d, p, r_, vdb, mix in rows:

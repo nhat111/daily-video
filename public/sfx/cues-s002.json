@@ -1,0 +1,108 @@
+{
+  "episode": "s002",
+  "fps": 30,
+  "cues": [
+    {
+      "sfx": "phong-bep-ngay",
+      "t": 0.0,
+      "until": 3.8,
+      "offset": "t",
+      "note": "nền bếp, tắt khi vào đêm",
+      "frame": 0,
+      "until_frame": 114
+    },
+    {
+      "sfx": "pop",
+      "t": 0.9,
+      "note": "giọt nước từ vòi",
+      "frame": 27
+    },
+    {
+      "sfx": "pop",
+      "t": 1.9,
+      "frame": 57
+    },
+    {
+      "sfx": "tick-nhanh",
+      "t": 2.2,
+      "frame": 66
+    },
+    {
+      "sfx": "nuoc-dang",
+      "t": 2.3,
+      "frame": 69
+    },
+    {
+      "sfx": "meme-boom",
+      "t": 2.2,
+      "frame": 66
+    },
+    {
+      "sfx": "ding",
+      "t": 3.7,
+      "note": "hết giờ 0:00",
+      "frame": 111
+    },
+    {
+      "sfx": "ngay-bat",
+      "t": 4.0,
+      "frame": 120
+    },
+    {
+      "sfx": "ngay-bat",
+      "t": 5.0,
+      "note": "nhịp ngáy thứ hai, tắt khi trời sáng",
+      "frame": 150
+    },
+    {
+      "sfx": "phong-bep-ngay",
+      "t": 5.8,
+      "until": 14.9,
+      "note": "nền bếp trở lại khi trời sáng (loop từ đầu file)",
+      "frame": 174,
+      "until_frame": 447
+    },
+    {
+      "sfx": "meme-boom",
+      "t": 5.8,
+      "frame": 174
+    },
+    {
+      "sfx": "voice-bat-hm",
+      "t": 6.4,
+      "frame": 192
+    },
+    {
+      "sfx": "whoosh",
+      "t": 7.8,
+      "frame": 234
+    },
+    {
+      "sfx": "pop",
+      "t": 10.1,
+      "note": "cá trồi lên",
+      "frame": 303
+    },
+    {
+      "sfx": "meme-bruh",
+      "t": 10.6,
+      "frame": 318
+    },
+    {
+      "sfx": "voice-bat-hm",
+      "t": 11.4,
+      "frame": 342
+    },
+    {
+      "sfx": "bom-nuoc",
+      "t": 13.0,
+      "note": "bát mới chạm nước, kịp lúc bát chạm đáy ~13.05",
+      "frame": 390
+    },
+    {
+      "sfx": "meme-rimshot",
+      "t": 13.5,
+      "frame": 405
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 // Dựng một tập từ episodes/<id>.json: đặt beat lên timeline, vẽ bối cảnh, đạo cụ, nhân vật, hiệu ứng, âm thanh.
 // Dùng cho cả khung dọc 1080x1920 (Shorts) và khung ngang 1920x1080 (cùng cảnh, khung nhìn khác).
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { EpisodeProps } from "./lib/types";
 import { BACKGROUNDS } from "./lib/backgrounds";
 import { Pip } from "./lib/characters/pip";
 import { BatInox, BangCaNhan } from "./lib/props";
-import { BuiNang, SongKeng, rungCamera, zoomPunch } from "./lib/fx";
+import { BuiNang, SongKeng } from "./lib/fx";
 import {
   bandAt,
   beatIndexAt,
@@ -22,8 +22,9 @@ import {
   worldTime,
 } from "./lib/director";
 import { BAT_X, BAT_Y, GROUND, gapPoint } from "./lib/stage";
-import { prog, rotPt, springK } from "./lib/math";
-import { clipsFromBeats, clipsFromCues } from "./lib/sfx";
+import { prog, rotPt } from "./lib/math";
+import { AmThanh, Caption, MemeOverlay, memeCam } from "./Overlay";
+import { Ngam } from "./Ngam";
 
 // Khung dọc: zoom của camera áp thẳng lên toạ độ kịch bản (1080 rộng).
 // Khung ngang: khung rộng thấy cả cửa sổ (tỉ lệ 1.0, tâm dời phải), khung cận giữ tỉ lệ cận/rộng như bản dọc.
@@ -35,123 +36,7 @@ const view = (w: number, h: number, cam: ReturnType<typeof cameraAt>) => {
   return { s: k * NGANG_RONG.s * (cam.zoom / CAM_RONG.zoom), c: [cam.cx, cam.cy] as [number, number] };
 };
 
-const AmThanh: React.FC<EpisodeProps> = ({ episode, sfx, cues, gains }) => {
-  const clips = cues && cues.length ? clipsFromCues(cues) : clipsFromBeats(episode);
-  return (
-    <>
-      {clips
-        .filter((c) => sfx.includes(c.name))
-        .map((c, i) => {
-          const g = gains?.[c.name] ?? 1;
-          return (
-            <Sequence key={i} from={c.from} durationInFrames={c.dur} layout="none">
-              <Audio
-                src={staticFile(`sfx/${c.name}.wav`)}
-                loop={c.loop}
-                trimBefore={c.trimBefore}
-                volume={(f) => (c.fadeIn ? g * Math.min(1, f / c.fadeIn) : g)}
-              />
-            </Sequence>
-          );
-        })}
-    </>
-  );
-};
-
-// Chữ meme tiếng Anh: dải y 260–560 (dưới vùng an toàn trên), trắng viền đen dày, pop-in nhẹ.
-// Bản ngang đặt ở dải trên cùng, nhỏ hơn.
-const Caption: React.FC<{ ep: EpisodeProps["episode"]; t: number }> = ({ ep, t }) => {
-  const { width, height } = useVideoConfig();
-  const caps: { t: number; dur: number; text: string }[] = ep.captions ?? [];
-  const c = caps.find((x) => t >= x.t && t < x.t + x.dur);
-  if (!c) return null;
-  const portrait = height >= width;
-  const k = Math.min(1, (t - c.t) / 0.15);
-  const out = Math.min(1, (c.t + c.dur - t) / 0.12);
-  const pop = 0.9 + 0.1 * Math.min(1, k * 1.4);
-  const size = portrait ? 76 : 64;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: portrait ? 60 : 160,
-        right: portrait ? 60 : 160,
-        top: portrait ? 260 : 40,
-        height: portrait ? 300 : 200,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        opacity: Math.min(k, out),
-        transform: `scale(${pop})`,
-        fontFamily: "Impact, 'Arial Black', 'Liberation Sans', sans-serif",
-        fontWeight: 900,
-        fontSize: size,
-        lineHeight: 1.1,
-        color: "#fff",
-        WebkitTextStroke: `${Math.round(size * 0.16)}px #000`,
-        paintOrder: "stroke fill",
-        strokeLinejoin: "round",
-        textTransform: "uppercase",
-      } as React.CSSProperties}
-    >
-      {c.text}
-    </div>
-  );
-};
-
-
-// Hiệu ứng meme theo thời gian (episode.memes): flash trắng, rung, zoom punch, chữ dập (stamp).
-type Meme = { t: number; type: "flash" | "shake" | "zoom" | "stamp"; dur?: number; amp?: number; z?: number; text?: string; y?: number; rot?: number; color?: string };
-
-const memeCam = (ep: EpisodeProps["episode"], t: number) => {
-  const ms: Meme[] = ep.memes ?? [];
-  let dx = 0, dy = 0, z = 1;
-  for (const m of ms) {
-    const tau = t - m.t;
-    if (m.type === "shake") { const [a, b] = rungCamera(tau, m.amp ?? 16, m.dur ?? 0.4); dx += a; dy += b; }
-    if (m.type === "zoom") z *= zoomPunch(tau, m.z ?? 1.2, m.dur ?? 0.4);
-  }
-  return { dx, dy, z };
-};
-
-const MemeOverlay: React.FC<{ ep: EpisodeProps["episode"]; t: number }> = ({ ep, t }) => {
-  const { width, height } = useVideoConfig();
-  const portrait = height >= width;
-  const ms: Meme[] = ep.memes ?? [];
-  return (
-    <>
-      {ms.map((m, i) => {
-        const tau = t - m.t;
-        if (m.type === "flash") {
-          const d = m.dur ?? 0.18;
-          if (tau < 0 || tau > d) return null;
-          return <AbsoluteFill key={i} style={{ background: m.color ?? "#fff", opacity: (1 - tau / d) * 0.85 }} />;
-        }
-        if (m.type === "stamp") {
-          const d = m.dur ?? 1.0;
-          if (tau < 0 || tau > d) return null;
-          const k = springK(tau, 2.6, 9);
-          const scale = 2.4 - 1.4 * Math.min(1, k);
-          const out = Math.min(1, (d - tau) / 0.1);
-          const size = portrait ? 120 : 90;
-          return (
-            <div key={i} style={{
-              position: "absolute", left: 40, right: 40, top: m.y ?? (portrait ? 640 : 300), textAlign: "center",
-              transform: `rotate(${m.rot ?? -7}deg) scale(${scale})`, opacity: Math.min(1, tau / 0.04) * out,
-              fontFamily: "Impact, 'Arial Black', 'Liberation Sans', sans-serif", fontWeight: 900, fontSize: size,
-              lineHeight: 1, color: m.color ?? "#FFE23A", WebkitTextStroke: `${Math.round(size * 0.14)}px #000`,
-              paintOrder: "stroke fill", strokeLinejoin: "round", textTransform: "uppercase",
-            } as React.CSSProperties}>{m.text}</div>
-          );
-        }
-        return null;
-      })}
-    </>
-  );
-};
-
-export const Episode: React.FC<EpisodeProps> = (props) => {
+const EpisodeBep: React.FC<EpisodeProps> = (props) => {
   const { episode: ep } = props;
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -264,3 +149,7 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
     </AbsoluteFill>
   );
 };
+
+// Chọn cảnh dựng theo kịch bản: scene "ngam" (s002, bồn rửa) dùng Ngam.tsx, còn lại là bếp có Pip + bát inox.
+export const Episode: React.FC<EpisodeProps> = (props) =>
+  props.episode.scene === "ngam" ? <Ngam {...props} /> : <EpisodeBep {...props} />;

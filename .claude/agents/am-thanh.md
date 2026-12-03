@@ -8,6 +8,8 @@ Bạn là sound designer của studio. Mọi âm thanh phải TỰ TỔNG HỢP 
 
 Thư viện cơ bản cần có: `pop`, `boing`, `whoosh`, `bonk`, `crack` (vỏ trứng nứt kiểu hoạt hình, không ghê), `sizzle` (chảo nóng), `ding` (máy nướng: là âm hiệu của kênh, phải dễ nhận ra), `spin-loop` (phới xoay), `tiptoe`, `record-scratch`, `sting-cang-thang`, `sting-ngo-ngac`, `im-lang` (cắt hết âm). Nhạc nền: vài vòng lặp 4–8 ô nhịp, nhạc cụ tổng hợp đơn giản, vui nhẹ, không lời.
 
+Giọng nhân vật (`voice-*`): âm vô nghĩa tổng hợp bằng code (formant/chirp), mỗi nhân vật một màu giọng theo bible. Pip: cao, ngắn, đáng yêu (`voice-pip-hehe`, `voice-pip-o`, `voice-pip-uu`, `voice-pip-oa`, `voice-pip-hmm`). Không thành từ có nghĩa ở bất kỳ ngôn ngữ nào.
+
 Nguyên tắc:
 - Âm thanh phục vụ gag: sfx rơi đúng frame hành động (sai 2–3 frame là mất hài).
 - Trước punchline thường cắt nhạc (khoảng lặng), punchline có sfx rõ.

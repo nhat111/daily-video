@@ -40,6 +40,11 @@
 4. Pip không bao giờ vỡ hẳn trên màn hình; cùng lắm là nứt + băng cá nhân.
 5. Không có con người xuất hiện; cùng lắm là tiếng bước chân hoặc bóng đổ.
 
+## Giọng và chữ
+
+- Pip có "giọng" vô nghĩa, cao, ngắn: "hehe", "ơ?", "ư-ư", "oa!", tiếng nín thở. Chảo: gầm gừ trầm. Phới: líu lo nhanh. Máy nướng: ngáy. Tổng hợp bằng code, không phải ngôn ngữ thật.
+- Chữ meme tiếng Anh ở trên khung theo quy tắc trong CLAUDE.md.
+
 ## Bối cảnh
 
 - `bep-ngay`: mặt bếp gỗ, bếp từ bên trái, máy nướng bên phải, cửa sổ nắng phía sau.

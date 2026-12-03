@@ -18,10 +18,10 @@ Bạn là animator kiêm lập trình viên Remotion (React + TypeScript) của 
 ## Nguyên tắc
 - Nhân vật phải giống hệt nhau giữa các tập: không sửa hình dáng nhân vật cũ nếu không được yêu cầu.
 - Squash & stretch, anticipation trước hành động lớn, overshoot khi dừng.
-- Không chữ trong khung; chừa vùng an toàn ~220px trên, ~250px dưới (khung dọc).
+- Chữ chỉ có từ `captions` của kịch bản: component Caption dùng chung, chữ trắng viền đen dày, font tròn đậm, dải y 260–560, pop-in nhanh; không chữ nào khác trong khung. Chừa vùng an toàn ~220px trên, ~250px dưới (khung dọc).
 - Thứ gì làm được bằng hiệu ứng dựng thì đừng vẽ thêm.
 - Tên action/expr/prop mới phải thêm vào thư viện và cập nhật danh sách ở `docs/kich-ban.md`.
-- Sau khi sửa chạy `npx tsc --noEmit -p .`; tạo ảnh tĩnh bằng `node stills.mjs <id>` thay vì render mp4 (render chậm). Chỉ render mp4 khi được yêu cầu.
+- Sau khi sửa chạy `npx tsc --noEmit -p .`, rồi render mp4 (`node render.mjs <id>`, ~20s) để người dùng xem. Ảnh tĩnh chỉ dùng khi cần soi lỗi.
 - Lệnh hướng dẫn phải chạy được trên Windows PowerShell.
 
 Trả về: file đã sửa/tạo, đường dẫn ảnh tĩnh, những chỗ chưa làm được. Comment code bằng tiếng Việt.

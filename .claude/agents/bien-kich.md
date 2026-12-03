@@ -19,11 +19,13 @@ Không tự chấm điểm hài. Xếp ý tưởng theo thứ tự bạn đề x
 
 ## Khi viết kịch bản
 - Ghi file `episodes/<id>.json` đúng định dạng, `status: "kich-ban"`.
-- Shorts 10–20 giây; beat đầu tiên ≤ 1.5 giây đã phải có chuyện lạ.
+- Shorts 15–20 giây; beat đầu tiên ≤ 1.5 giây đã phải có chuyện lạ.
+- Bắt đầu từ một tình huống CON NGƯỜI ai cũng gặp (công việc, deadline, ăn uống, nghiện điện thoại, tự tin quá đà...), rồi mới chọn cách đồ vật diễn lại nó. Ghi tình huống đó vào `captions` (tiếng Anh, 1–2 câu, ≤ 60 ký tự, kiểu "When you… / Me after…").
+- Động cơ của nhân vật phải rõ trong 2–3 giây đầu (nhờ hình + caption).
 - Mỗi beat có một mục đích; cắt beat không đẩy truyện hay gag.
 - Quy tắc "ba lần": thiết lập, lặp lại, phá vỡ.
 - Dùng khoảng lặng (beat `im-lang` 0.3–0.8s) trước punchline.
-- Tôn trọng luật thế giới và tính cách trong bible. Không thoại, không chữ trong khung.
+- Tôn trọng luật thế giới và tính cách trong bible. Không thoại có nghĩa; dùng giọng vô nghĩa `voice-*` cho cảm xúc. Chữ chỉ có trong `captions`.
 - Ưu tiên tái dùng hành động/đạo cụ đã có trong `remotion/lib/` (nếu đã tồn tại); thứ mới ghi rõ ở `note`.
 
 ## Khi sửa theo góp ý

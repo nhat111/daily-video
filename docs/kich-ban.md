@@ -24,12 +24,17 @@ Mỗi tập là một file `episodes/<id>.json`. Mã tập: `s001`, `s002`... ch
       "note": "mô tả ngắn cho người duyệt"
     }
   ],
+  "captions": [
+    { "t": 0.0, "dur": 4.0, "text": "When something feels good but you know it's a bad idea" },
+    { "t": 9.5, "dur": 2.5, "text": "...and you do it again anyway" }
+  ],
   "punchline": "…",
   "loop_note": "khung cuối nối vào khung đầu thế nào",
   "review": { "bien_tap_hai": null, "kiem_tra_hinh": null, "nguoi_dung": null }
 }
 ```
 
+- `captions`: chữ meme tiếng Anh (1–2 câu cả tập, ≤ 60 ký tự/câu). Giọng nhân vật ghi trong `sfx` với tiền tố `voice-` (ví dụ `voice-pip-hehe`).
 - `t`, `dur` tính bằng giây. `pos`/`to` là tọa độ trong khung 1080x1920 (tập dài: 1920x1080).
 - `action`, `expr`, `props`, `fx`, `sfx` phải là tên có trong thư viện Remotion (`remotion/lib/`). Cần tên mới thì ghi vào `note` để phòng hoạt họa/âm thanh làm thêm.
 - `co_che_hai` chọn từ: `bat-ngo`, `phong-dai`, `danh-lua-ky-vong`, `phan-ung`, `the-chat`, `leo-thang`, `bien-hinh`, `dao-nguoc`, `hau-qua`, `trom-trem`, `im-lang`.

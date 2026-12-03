@@ -278,7 +278,7 @@
       "action": "lan-dan-bang",
       "expr": "hoang",
       "params": {
-        "hoang_s": 0.25,
+        "hoang_s": 0.35,
         "t_de_bang": 6.2,
         "squash_de": 0.6,
         "t_bung": 6.5,

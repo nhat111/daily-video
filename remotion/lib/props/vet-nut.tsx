@@ -1,0 +1,40 @@
+// Vết nứt hoạt hình: 3 nhánh zigzag toả từ gốc (0, 0) vào trong thân (về phía trái).
+// doDai 0..1: độ dài đã lan. Nét 10px (dày hơn viền 8px để đọc được ở khung rộng).
+import React from "react";
+
+const NHANH: [number, number][][] = [
+  [[6, 0], [-16, -16], [-28, -6], [-46, -30], [-60, -22], [-74, -40]],
+  [[6, 0], [-20, 8], [-34, -4], [-54, 12], [-72, 2], [-90, 16]],
+  [[6, 0], [-8, 20], [-26, 22], [-30, 44], [-48, 50], [-54, 70]],
+];
+
+const cat = (pts: [number, number][], k: number) => {
+  // Lấy phần đầu đường gấp khúc theo tỉ lệ độ dài k
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  const total = seg.reduce((a, b) => a + b, 0);
+  let left = total * k;
+  const out: [number, number][] = [pts[0]];
+  for (let i = 0; i < seg.length; i++) {
+    if (left >= seg[i]) {
+      out.push(pts[i + 1]);
+      left -= seg[i];
+    } else {
+      const f = left / seg[i];
+      out.push([pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]);
+      break;
+    }
+  }
+  return out;
+};
+
+export const VetNut: React.FC<{ doDai: number }> = ({ doDai }) => (
+  <g fill="none" stroke="#1E1A18" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round">
+    {NHANH.map((n, i) => {
+      // các nhánh lan lệch nhau một chút cho có nhịp
+      const k = Math.max(0, Math.min(1, doDai * 1.25 - i * 0.12));
+      if (k <= 0) return null;
+      const p = cat(n, k);
+      return <path key={i} d={"M " + p.map((q) => q.join(" ")).join(" L ")} />;
+    })}
+  </g>
+);

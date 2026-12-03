@@ -37,3 +37,21 @@ Mỗi tập là một file `episodes/<id>.json`. Mã tập: `s001`, `s002`... ch
 ## Trạng thái
 
 `y-tuong` → `da-duyet-y-tuong` (người dùng) → `kich-ban` → `da-duyet-kich-ban` → `dang-dung` → `cho-duyet-hinh` → `xong` → `da-dang`.
+
+## Thư viện Remotion hiện có (`remotion/lib/`)
+
+Tên dùng trong beat phải có trong danh sách này; cần tên mới thì ghi vào `note` để phòng hoạt họa làm thêm.
+
+- **Nhân vật** (`characters/`): `pip`.
+- **action** (`actions.ts`):
+  - `lay-da-go`: ngả lấy đà rồi gõ gáy vào mép bát. params: `goc_tu`, `goc_den`, `stretch`, `giu_dinh_s`, `cham` (`null`|`keng`|`cac`|`khe`), `t_cham`, `squash`, `rung_thach`, `ma_hong`, `lim_dim`, `bat_ra_tu_t`, `goc_cuoi`. Chạm giữa beat thì `to` là chỗ chạm, chạm ngay đầu beat thì `pos` là chỗ chạm.
+  - `dao-mat`: đứng yên, đảo mắt. params: `keyframes` [[t, `mo-mat`|`nhin-bang-duoi-trai`|`nhin-bat-phai`|`nhin-khan-gia`|`nhin-tran`|`nhin-trai`|`nhin-phai`]], `chuyen_expr_tu` + `nac` (nụ cười tắt theo nấc), `kem_lay_da` {`goc_den`, `tu_t`, `nhich_nac`}, `khe_ho_px`, `run_khe`.
+  - `lan-dan-bang`: hoảng, lăn lộn ngược đè gáy lên băng, bung dậy. params: `hoang_s`, `t_de_bang`, `squash_de`, `t_bung`, `expr_khi_lan`, `bang_x`.
+  - `nhun-nhay`: nhún nảy. params: `so_buoc`, `huong`.
+  - Chung: `walk`, `run`, `jump` (`cao`), `fall`, `bounce` (`so_lan`), `shake`, `spin` (`vong`), `freeze`, `look`, `tiptoe`.
+- **expr** (Pip): `binh-thuong`, `to-mo`, `hon-ho`, `hoang`, `gia-vo-khong-sao`, `chet-lang`, `suong-nham-mat`, `mim`.
+- **props** (`props/`): `bat-inox`, `bang-ca-nhan`, `vet-nut`. Đạo cụ xuất hiện ở bất kỳ beat nào thì có mặt suốt tập (không biến mất giữa chừng).
+- **fx** (`fx.tsx`): `song-keng`, `rung-thach`, `bat-rung`, `bui-nang`, `lap-lanh-bat`, `dung-hinh` (thế giới đứng hình), `giot-mo-hoi`, `rung-camera`, `zoom-punch`, `duong-toc-do`, `hoi-nong`, `sao-xoay`, `khoi`. Tham số riêng của fx ghi trong `params["<tên-fx>"]`, ví dụ `"song-keng": {"so_vong": 2, "do_day": "vua"}`, `"bat-rung": {"bien_do": 1, "nay_px": 0}`; không ghi thì suy từ `rung_thach`.
+- **camera**: `tinh`, `rung-nhe`, `cat-can-<z>x` (tâm `params.camera_tam`, mặc định [560,1050]), `cat-rong`.
+- **bg** (`backgrounds/`): `bep-ngay`.
+- **sfx**: phòng âm thanh đặt chính xác theo frame trong `public/sfx/cues-<id>.json` (ưu tiên). Không có cue thì Episode tự suy từ trường `sfx` của beat: `t_<tên>` trong params nếu có, không thì theo `t_cham`/`t_de_bang`/`t_bung`/keyframes, mặc định là đầu beat. `cat-am-nen`, `im-lang` là lệnh cắt nền; `"sfx": []` = im lặng.

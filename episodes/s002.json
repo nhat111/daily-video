@@ -1,0 +1,273 @@
+{
+  "id": "s002",
+  "status": "kich-ban",
+  "format": "short",
+  "title_working": "Just 5 Minutes",
+  "logline": "Cái bát được hứa 'ngâm 5 phút rồi rửa'; đồng hồ quay vù qua đêm, sáng, cả tuần, và cái bát thành hồ cá có cá vàng, cờ cắm, cư dân lâu năm.",
+  "co_che_hai": [
+    "hau-qua",
+    "leo-thang",
+    "phong-dai"
+  ],
+  "hook_frame": "Cái bát bẩn có mặt buồn ngủ nằm trong bồn nước, đồng hồ tường chỉ 5:00: nhìn là biết 'đang ngâm bát, chờ'.",
+  "duration_s": 15,
+  "loop": true,
+  "cast": [
+    "bat-ban"
+  ],
+  "bg": "bep-ngay-bon-rua",
+  "muon_gi": "Bát muốn được ngâm yên (nó thích ở đó).",
+  "nguoi_xem_thay_minh": "Ai cũng từng nói 'để ngâm rồi rửa' rồi quên cả tuần.",
+  "beats": [
+    {
+      "t": 0.0,
+      "dur": 2.2,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "buon-ngu",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong"
+      ],
+      "fx": [],
+      "sfx": [
+        "phong-bep-ngay"
+      ],
+      "camera": "tinh",
+      "note": "Bát Bẩn nằm trong bồn rửa, vệt sốt dính quanh miệng, mặt buồn ngủ. Đồng hồ tường chỉ 5:00. Vòi nhỏ một giọt. Khung đầu đọc được ngay: bát bẩn + chờ."
+    },
+    {
+      "t": 2.2,
+      "dur": 1.6,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "thu-gian",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong"
+      ],
+      "fx": [
+        "kim-quay-nhanh",
+        "nuoc-dang"
+      ],
+      "sfx": [
+        "meme-boom"
+      ],
+      "camera": "tinh",
+      "note": "Kim đồng hồ quay vù, nước dâng lên ngập bát. Chữ dập: 5 MIN LATER. Bát nhắm mắt thở phào, tận hưởng."
+    },
+    {
+      "t": 3.8,
+      "dur": 2.0,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "ngu",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong"
+      ],
+      "fx": [
+        "trang-len",
+        "bot-noi"
+      ],
+      "sfx": [
+        "ngay-bat"
+      ],
+      "camera": "tinh",
+      "note": "Trời tối, trăng lên qua cửa sổ. Chữ dập: 2 HOURS LATER. Nước đục dần, vài bọt nổi. Bát ngáy, bong bóng ngáy phồng xẹp."
+    },
+    {
+      "t": 5.8,
+      "dur": 2.0,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "mo-mot-mat",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong"
+      ],
+      "fx": [
+        "nang-sang",
+        "bot-noi"
+      ],
+      "sfx": [
+        "meme-boom",
+        "voice-bat-hm"
+      ],
+      "camera": "tinh",
+      "note": "Trời sáng. Chữ dập: NEXT MORNING. Bát mở một mắt, nhìn nước đục ngầu, rồi nhắm lại như không thấy gì."
+    },
+    {
+      "t": 7.8,
+      "dur": 2.2,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "binh-than",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong"
+      ],
+      "fx": [
+        "reu-xanh",
+        "beo-noi"
+      ],
+      "sfx": [],
+      "camera": "cat-can-1.8x",
+      "note": "Chữ dập: NEXT WEEK. Rêu xanh phủ mặt nước, bèo nổi. Bát vẫn nhắm mắt, mặt bình thản như đã ở đó cả đời."
+    },
+    {
+      "t": 10.0,
+      "dur": 2.5,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "hai-long",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong",
+        "ca-vang",
+        "co-nho"
+      ],
+      "fx": [
+        "ca-boi",
+        "lap-lanh-bat"
+      ],
+      "sfx": [
+        "meme-bruh",
+        "voice-bat-hm"
+      ],
+      "camera": "tinh",
+      "note": "Con cá vàng nhỏ trồi lên từ rêu, bơi một vòng. Cắm một lá cờ nhỏ lên mép bát. Bát mở mắt, nhìn thẳng camera, hài lòng."
+    },
+    {
+      "t": 12.5,
+      "dur": 2.0,
+      "who": "bat-ban",
+      "action": "nam-ngam",
+      "expr": "lanh-lung",
+      "params": {},
+      "pos": [
+        540,
+        1250
+      ],
+      "to": null,
+      "props": [
+        "bon-rua",
+        "dong-ho-tuong",
+        "ca-vang",
+        "co-nho"
+      ],
+      "fx": [
+        "bat-moi-roi"
+      ],
+      "sfx": [
+        "meme-rimshot"
+      ],
+      "camera": "tinh",
+      "note": "Một cái bát bẩn mới bay vào bồn (bõm). Bát cũ liếc nhìn rồi nhắm mắt lại. Đồng hồ tường nhảy: 5:00."
+    }
+  ],
+  "memes": [
+    {
+      "t": 2.2,
+      "type": "stamp",
+      "text": "5 MIN LATER",
+      "dur": 1.4,
+      "y": 1500
+    },
+    {
+      "t": 3.8,
+      "type": "stamp",
+      "text": "2 HOURS LATER",
+      "dur": 1.8,
+      "y": 1500
+    },
+    {
+      "t": 5.8,
+      "type": "stamp",
+      "text": "NEXT MORNING",
+      "dur": 1.8,
+      "y": 1500,
+      "color": "#fff"
+    },
+    {
+      "t": 5.8,
+      "type": "zoom",
+      "z": 1.2,
+      "dur": 0.4
+    },
+    {
+      "t": 7.8,
+      "type": "stamp",
+      "text": "NEXT WEEK",
+      "dur": 1.9,
+      "y": 1500
+    },
+    {
+      "t": 7.8,
+      "type": "flash",
+      "dur": 0.2
+    },
+    {
+      "t": 10.3,
+      "type": "zoom",
+      "z": 1.25,
+      "dur": 0.5
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "dur": 3.8,
+      "text": "\"I'll just soak it for 5 minutes\""
+    },
+    {
+      "t": 12.5,
+      "dur": 2.5,
+      "text": "Me, a week later"
+    }
+  ],
+  "punchline": "Bát thành hồ cá có cá vàng và cờ cắm; rồi một cái bát bẩn mới rơi vào bồn.",
+  "loop_note": "Khung cuối: bát mới rơi vào, đồng hồ về 5:00 = khung đầu (bồn có bát bẩn, 5:00).",
+  "can_ve_moi": "Nhân vật Bát Bẩn (bát có mặt, biểu cảm buon-ngu/thu-gian/ngu/mo-mot-mat/binh-than/hai-long/lanh-lung); props: bon-rua, dong-ho-tuong, ca-vang, co-nho; fx: nuoc-dang, bot-noi, reu-xanh, beo-noi, trang-len, nang-sang, kim-quay-nhanh; bg: bep-ngay-bon-rua. Pip KHÔNG xuất hiện.",
+  "review": {
+    "bien_tap_hai": null,
+    "kiem_tra_hinh": null,
+    "nguoi_dung": null
+  }
+}

@@ -6,7 +6,7 @@ import type { EpisodeProps } from "./lib/types";
 import { BACKGROUNDS } from "./lib/backgrounds";
 import { Pip } from "./lib/characters/pip";
 import { BatInox, BangCaNhan } from "./lib/props";
-import { BuiNang, SongKeng } from "./lib/fx";
+import { BuiNang, SongKeng, rungCamera, zoomPunch } from "./lib/fx";
 import {
   bandAt,
   beatIndexAt,
@@ -22,7 +22,7 @@ import {
   worldTime,
 } from "./lib/director";
 import { BAT_X, BAT_Y, GROUND, gapPoint } from "./lib/stage";
-import { prog, rotPt } from "./lib/math";
+import { prog, rotPt, springK } from "./lib/math";
 import { clipsFromBeats, clipsFromCues } from "./lib/sfx";
 
 // Khung dọc: zoom của camera áp thẳng lên toạ độ kịch bản (1080 rộng).
@@ -100,6 +100,57 @@ const Caption: React.FC<{ ep: EpisodeProps["episode"]; t: number }> = ({ ep, t }
   );
 };
 
+
+// Hiệu ứng meme theo thời gian (episode.memes): flash trắng, rung, zoom punch, chữ dập (stamp).
+type Meme = { t: number; type: "flash" | "shake" | "zoom" | "stamp"; dur?: number; amp?: number; z?: number; text?: string; y?: number; rot?: number; color?: string };
+
+const memeCam = (ep: EpisodeProps["episode"], t: number) => {
+  const ms: Meme[] = ep.memes ?? [];
+  let dx = 0, dy = 0, z = 1;
+  for (const m of ms) {
+    const tau = t - m.t;
+    if (m.type === "shake") { const [a, b] = rungCamera(tau, m.amp ?? 16, m.dur ?? 0.4); dx += a; dy += b; }
+    if (m.type === "zoom") z *= zoomPunch(tau, m.z ?? 1.2, m.dur ?? 0.4);
+  }
+  return { dx, dy, z };
+};
+
+const MemeOverlay: React.FC<{ ep: EpisodeProps["episode"]; t: number }> = ({ ep, t }) => {
+  const { width, height } = useVideoConfig();
+  const portrait = height >= width;
+  const ms: Meme[] = ep.memes ?? [];
+  return (
+    <>
+      {ms.map((m, i) => {
+        const tau = t - m.t;
+        if (m.type === "flash") {
+          const d = m.dur ?? 0.18;
+          if (tau < 0 || tau > d) return null;
+          return <AbsoluteFill key={i} style={{ background: m.color ?? "#fff", opacity: (1 - tau / d) * 0.85 }} />;
+        }
+        if (m.type === "stamp") {
+          const d = m.dur ?? 1.0;
+          if (tau < 0 || tau > d) return null;
+          const k = springK(tau, 2.6, 9);
+          const scale = 2.4 - 1.4 * Math.min(1, k);
+          const out = Math.min(1, (d - tau) / 0.1);
+          const size = portrait ? 120 : 90;
+          return (
+            <div key={i} style={{
+              position: "absolute", left: 40, right: 40, top: m.y ?? (portrait ? 640 : 300), textAlign: "center",
+              transform: `rotate(${m.rot ?? -7}deg) scale(${scale})`, opacity: Math.min(1, tau / 0.04) * out,
+              fontFamily: "Impact, 'Arial Black', 'Liberation Sans', sans-serif", fontWeight: 900, fontSize: size,
+              lineHeight: 1, color: m.color ?? "#FFE23A", WebkitTextStroke: `${Math.round(size * 0.14)}px #000`,
+              paintOrder: "stroke fill", strokeLinejoin: "round", textTransform: "uppercase",
+            } as React.CSSProperties}>{m.text}</div>
+          );
+        }
+        return null;
+      })}
+    </>
+  );
+};
+
 export const Episode: React.FC<EpisodeProps> = (props) => {
   const { episode: ep } = props;
   const frame = useCurrentFrame();
@@ -111,9 +162,10 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
   // camera
   const cam = cameraAt(ep, t);
   const v = view(width, height, cam);
-  const zoom = v.s;
+  const mc = memeCam(ep, t);
+  const zoom = v.s * mc.z;
   const [cx, cy] = v.c;
-  const camT = `translate(${width / 2 + cam.dx} ${height / 2 + cam.dy}) scale(${zoom}) translate(${-cx} ${-cy})`;
+  const camT = `translate(${width / 2 + cam.dx + mc.dx} ${height / 2 + cam.dy + mc.dy}) scale(${zoom}) translate(${-cx} ${-cy})`;
 
   const Bg = BACKGROUNDS[ep.bg] ?? BACKGROUNDS["bep-ngay"];
   const hs = hits(ep);
@@ -206,6 +258,7 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
           {khe && <BuiNang w={0} period={1} hits={[]} t={t} khe={khe} />}
         </g>
       </svg>
+      <MemeOverlay ep={ep} t={t} />
       <Caption ep={ep} t={t} />
       <AmThanh {...props} />
     </AbsoluteFill>

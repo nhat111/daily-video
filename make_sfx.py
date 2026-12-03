@@ -34,6 +34,9 @@ FPS = 30
 # "loop": phát lặp; "cue": tên điều khiển, không phải âm (file là khoảng lặng).
 # ---------------------------------------------------------------------------
 VOLUME = {
+    "meme-boom": {"db": -3, "note": "cú đập khi nứt, trùng frame với cắc"},
+    "meme-bruh": {"db": -6, "note": "bruh sau khi nứt, trong lúc đứng hình"},
+    "meme-rimshot": {"db": -8, "note": "ba-dum-tss chốt punchline"},
     # --- s001 "Keng!" ---
     "phong-bep-ngay":  {"db": -20, "loop": True,  "note": "âm nền bếp ban ngày, loop 10.5s liền mạch; phát với offset = thời gian tập để qua các lần cắt/loop không lệch"},
     "keng-nhe":        {"db": -4,  "note": "keng 1, bát inox, vừa"},
@@ -663,6 +666,47 @@ def voice_pip_hee_suong():
 
 
 # ---------------------------------------------------------------------------
+# Tiếng meme (tự tổng hợp): boom trầm, "bruh" trầm, ba-dum-tss
+# ---------------------------------------------------------------------------
+
+def meme_boom():
+    """Boom trầm kiểu cú 'đập' meme: sine rơi tần thấp + tiếng bụp nhiễu, méo nhẹ, 1.1s."""
+    r = rng("meme-boom")
+    t = tline(1.1)
+    body = np.sin(sweep(t, 110, 38)) * env_ad(t, 0.002, 0.28)
+    sub = np.sin(sweep(t, 55, 30)) * env_ad(t, 0.004, 0.5)
+    thump = fft_filter(r.standard_normal(len(t)), hi=900) * env_ad(t, 0.0005, 0.04)
+    y = np.tanh(2.2 * (body + 0.7 * sub + 0.6 * thump))
+    return fade(y, 0.0005, 0.05)
+
+
+def meme_bruh():
+    """'Bruh' trầm, uể oải: nguồn hài thấp + formant a->o, thêm cái 'b' môi ở đầu, 0.55s."""
+    voice = pip_syl(0.5, [(0, 125), (0.12, 128), (0.5, 78)], ("a", "o"), vib=0.015, breath=0.12, name="bruh")
+    r = rng("bruh")
+    pre = fft_filter(r.standard_normal(int(0.03 * SR)), hi=700) * np.linspace(1, 0, int(0.03 * SR))
+    y = np.zeros(int(0.6 * SR))
+    place(y, pre * 0.5, 0.0)
+    place(y, voice, 0.03)
+    return fade(fft_filter(y, lo=70, hi=2500), 0.002, 0.04)
+
+
+def meme_rimshot():
+    """Ba-dum-tss: hai tiếng trống ngắn rồi chũm chọe, 1.0s."""
+    r = rng("rimshot")
+    y = np.zeros(int(1.0 * SR))
+    for at, f0, f1 in ((0.0, 230, 120), (0.16, 160, 85)):
+        t = tline(0.2)
+        hit = np.sin(sweep(t, f0, f1)) * env_ad(t, 0.0005, 0.05)
+        hit += 0.5 * fft_filter(r.standard_normal(len(t)), lo=800, hi=4000) * env_ad(t, 0.0003, 0.02)
+        place(y, hit, at)
+    t = tline(0.65)
+    tss = fft_filter(r.standard_normal(len(t)), lo=5000) * env_ad(t, 0.001, 0.18)
+    place(y, tss * 0.7, 0.36)
+    return fade(y, 0.0005, 0.05)
+
+
+# ---------------------------------------------------------------------------
 
 GENERATORS = {
     "phong-bep-ngay": phong_bep_ngay,
@@ -694,6 +738,9 @@ GENERATORS = {
     "sting-cang-thang": sting_cang_thang,
     "sting-ngo-ngac": sting_ngo_ngac,
     "im-lang": cue_silence,
+    "meme-boom": meme_boom,
+    "meme-bruh": meme_bruh,
+    "meme-rimshot": meme_rimshot,
     "voice-pip-hehe": voice_pip_hehe,
     "voice-pip-hehe-to": voice_pip_hehe_to,
     "voice-pip-ung": voice_pip_ung,
@@ -716,6 +763,8 @@ CUES_S001 = [
     {"sfx": "keo-cang", "t": 2.8, "note": "file 0.5s, kết thúc đúng 3.3"},
     {"sfx": "cac", "t": 3.3},
     {"sfx": "cat-am-nen", "t": 3.3, "note": "cắt phụt nền cùng frame với cac"},
+    {"sfx": "meme-boom", "t": 3.3, "note": "cú đập meme cùng frame với cắc"},
+    {"sfx": "meme-bruh", "t": 3.85, "note": "bruh trong lúc đứng hình, trước khi băng bật"},
     {"sfx": "bang-bat", "t": 3.6},
     {"sfx": "bang-dap-dat", "t": 4.1, "note": "băng đáp lúc 4.1 (trong beat 3.6 dù kịch bản ghi sfx ở beat 4.2)"},
     {"sfx": "giat-minh", "t": 5.4},
@@ -737,6 +786,7 @@ CUES_S001 = [
     {"sfx": "cat-am-nen", "t": 9.2, "note": "im lặng 0.3s trước punchline"},
     {"sfx": "tink", "t": 9.5},
     {"sfx": "voice-pip-hee-suong", "t": 9.58, "note": "giọng Pip sau tink"},
+    {"sfx": "meme-rimshot", "t": 9.75, "note": "ba-dum-tss sau cú tink"},
     {"sfx": "phong-bep-ngay", "t": 10.4, "until": 10.5, "offset": "t", "fade_in": 0.1,
      "note": "nền fade-in 0.1s cuối để nối khung 0; KHÔNG bật nền ở 9.5 để tink đứng một mình"},
 ]

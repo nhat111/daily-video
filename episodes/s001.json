@@ -507,5 +507,58 @@
       "dur": 3.6,
       "text": "I said I'd stop. ...One more tap won't hurt."
     }
+  ],
+  "memes": [
+    {
+      "t": 1.8,
+      "type": "shake",
+      "amp": 18,
+      "dur": 0.4
+    },
+    {
+      "t": 3.3,
+      "type": "flash",
+      "dur": 0.2
+    },
+    {
+      "t": 3.3,
+      "type": "shake",
+      "amp": 30,
+      "dur": 0.5
+    },
+    {
+      "t": 3.3,
+      "type": "zoom",
+      "z": 1.3,
+      "dur": 0.45
+    },
+    {
+      "t": 3.8,
+      "type": "stamp",
+      "text": "BRUH.",
+      "dur": 1.0,
+      "y": 1500
+    },
+    {
+      "t": 7.2,
+      "type": "stamp",
+      "text": "NOTHING HAPPENED",
+      "dur": 1.3,
+      "y": 1270,
+      "rot": -4,
+      "color": "#fff"
+    },
+    {
+      "t": 9.5,
+      "type": "zoom",
+      "z": 1.25,
+      "dur": 0.5
+    },
+    {
+      "t": 9.5,
+      "type": "shake",
+      "amp": 14,
+      "dur": 0.35
+    }
   ]
 }

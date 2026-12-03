@@ -54,6 +54,18 @@
       "frame": 99
     },
     {
+      "sfx": "meme-boom",
+      "t": 3.3,
+      "note": "cú đập meme cùng frame với cắc",
+      "frame": 99
+    },
+    {
+      "sfx": "meme-bruh",
+      "t": 3.85,
+      "note": "bruh trong lúc đứng hình, trước khi băng bật",
+      "frame": 116
+    },
+    {
       "sfx": "bang-bat",
       "t": 3.6,
       "frame": 108
@@ -167,6 +179,12 @@
       "t": 9.58,
       "note": "giọng Pip sau tink",
       "frame": 287
+    },
+    {
+      "sfx": "meme-rimshot",
+      "t": 9.75,
+      "note": "ba-dum-tss sau cú tink",
+      "frame": 292
     },
     {
       "sfx": "phong-bep-ngay",

@@ -233,6 +233,30 @@
       "dur_s": 0.0333,
       "note": "LỆNH: cắt hết âm (nền + nhạc + loop) tại frame này"
     },
+    "meme-boom": {
+      "db": -3,
+      "gain": 0.7079,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.1,
+      "note": "cú đập khi nứt, trùng frame với cắc"
+    },
+    "meme-bruh": {
+      "db": -6,
+      "gain": 0.5012,
+      "loop": false,
+      "cue": false,
+      "dur_s": 0.6,
+      "note": "bruh sau khi nứt, trong lúc đứng hình"
+    },
+    "meme-rimshot": {
+      "db": -8,
+      "gain": 0.3981,
+      "loop": false,
+      "cue": false,
+      "dur_s": 1.0,
+      "note": "ba-dum-tss chốt punchline"
+    },
     "voice-pip-hehe": {
       "db": -6,
       "gain": 0.5012,

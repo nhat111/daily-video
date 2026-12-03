@@ -11,6 +11,7 @@ import {
   bandAt,
   beatIndexAt,
   bowlAt,
+  CAM_RONG,
   cameraAt,
   charStateAt,
   crackAt,
@@ -24,9 +25,15 @@ import { BAT_X, BAT_Y, GROUND, gapPoint } from "./lib/stage";
 import { prog, rotPt } from "./lib/math";
 import { clipsFromBeats, clipsFromCues } from "./lib/sfx";
 
-// Khung nhìn gốc: dọc thì đúng toạ độ kịch bản; ngang thì phóng 1.3 quanh vùng mặt bếp
-const baseView = (w: number, h: number) =>
-  h >= w ? { s: w / 1080, c: [540, 960] as [number, number] } : { s: (h / 1080) * 1.3, c: [560, 1110] as [number, number] };
+// Khung dọc: zoom của camera áp thẳng lên toạ độ kịch bản (1080 rộng).
+// Khung ngang: khung rộng thấy cả cửa sổ (tỉ lệ 1.0, tâm dời phải), khung cận giữ tỉ lệ cận/rộng như bản dọc.
+const NGANG_RONG = { s: 1.0, c: [660, 868] as [number, number] };
+const view = (w: number, h: number, cam: ReturnType<typeof cameraAt>) => {
+  if (h >= w) return { s: (w / 1080) * cam.zoom, c: [cam.cx, cam.cy] as [number, number] };
+  const k = h / 1080;
+  if (!cam.can) return { s: k * NGANG_RONG.s, c: NGANG_RONG.c };
+  return { s: k * NGANG_RONG.s * (cam.zoom / CAM_RONG.zoom), c: [cam.cx, cam.cy] as [number, number] };
+};
 
 const AmThanh: React.FC<EpisodeProps> = ({ episode, sfx, cues, gains }) => {
   const clips = cues && cues.length ? clipsFromCues(cues) : clipsFromBeats(episode);
@@ -60,10 +67,10 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
   const allProps = new Set(ep.beats.flatMap((b) => b.props));
 
   // camera
-  const base = baseView(width, height);
   const cam = cameraAt(ep, t);
-  const zoom = base.s * cam.zoom;
-  const [cx, cy] = cam.zoom !== 1 ? [cam.cx, cam.cy] : base.c;
+  const v = view(width, height, cam);
+  const zoom = v.s;
+  const [cx, cy] = v.c;
   const camT = `translate(${width / 2 + cam.dx} ${height / 2 + cam.dy}) scale(${zoom}) translate(${-cx} ${-cy})`;
 
   const Bg = BACKGROUNDS[ep.bg] ?? BACKGROUNDS["bep-ngay"];
@@ -100,14 +107,14 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
             <g>
               <ellipse cx={BAT_X} cy={BAT_Y + 2} rx={150 - bowl.hop} ry={16} fill="#00000022" />
               <g transform={`translate(${BAT_X} ${BAT_Y - bowl.hop}) rotate(${bowl.rot})`}>
-                <BatInox shine={shineAt(ep, t)} sparkle={sparkleAt(ep, t)} />
+                <BatInox shine={shineAt(ep, t)} sparkle={sparkleAt(ep, t).k} sparkleLeft={sparkleAt(ep, t).left} />
               </g>
             </g>
           )}
 
           {/* băng nằm trên mặt bếp (sau Pip) */}
           {band.mode === "nam" && (
-            <g transform={`translate(${band.x} ${band.y}) scale(1 0.45)`}>
+            <g transform={`translate(${band.x} ${band.y}) rotate(-7) scale(1 0.62)`}>
               <BangCaNhan />
             </g>
           )}
@@ -138,6 +145,7 @@ export const Episode: React.FC<EpisodeProps> = (props) => {
                     legs={pip.legs}
                     legPhase={pip.legPhase}
                     sweat={pip.sweat}
+                    rung={pip.rung}
                     band={allProps.has("bang-ca-nhan") && band.mode === "dinh"}
                     crack={crackAt(ep, t)}
                   />

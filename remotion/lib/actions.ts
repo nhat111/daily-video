@@ -28,6 +28,7 @@ export type Pose = {
   skew: number; // nghiêng thạch
   legs: number; // 0..1 hiện chân
   legPhase: number;
+  rung?: number; // 0..1 nét rung quanh thân
   // co giãn theo trục thế giới quanh điểm (gpx, GROUND): dùng khi bị đè bẹp lúc lộn ngược
   gsx?: number;
   gsy?: number;
@@ -66,7 +67,7 @@ const toY = (b: Beat) => (b.to ? b.to[1] : b.pos[1]);
 // ---------- Ánh mắt (keyframes của dao-mat) ----------
 export const LOOKS: Record<string, { look: [number, number]; turn: number }> = {
   "nhin-bang-duoi-trai": { look: [-1, 0.9], turn: -0.7 },
-  "nhin-bat-phai": { look: [1, 0.1], turn: 1.1 },
+  "nhin-bat-phai": { look: [1, 0.1], turn: 0.6 },
   "nhin-khan-gia": { look: [0, 0], turn: 0.35 },
   "nhin-tran": { look: [0.3, -1], turn: 0.2 },
   "nhin-trai": { look: [-1, 0], turn: -0.6 },
@@ -77,6 +78,8 @@ export const LOOKS: Record<string, { look: [number, number]; turn: number }> = {
 const baseFace = (b: Beat): PipFace => {
   const p = P(b);
   const blush = p.ma_hong ?? (b.expr === "suong-nham-mat" ? 1 : 0);
+  // "mim" (nín thở) luôn nhìn chằm chằm vào bát bên phải
+  if (b.expr === "mim") return { expr: b.expr, blush, look: [1, 0.05], turn: 0.9 };
   return { expr: b.expr, blush, limDim: !!p.lim_dim, look: [-0.4, 0], turn: 0 };
 };
 
@@ -169,12 +172,17 @@ export const layDaGo: ActionFn = ({ t, b, start, next }) => {
   const im = impactSquash(tau, sq, rung);
   out.squash = im.squash;
   out.skew = im.skew;
+  out.rung = rung >= 1 ? Math.min(1, rung / 2) * Math.exp(-3 * tau) : 0;
 
   if (p.bat_ra_tu_t !== undefined) {
     // giữ tư thế chạm rồi bật ra về góc cuối (nối vòng lặp)
     const k = easeOut(prog(t, p.bat_ra_tu_t, t1));
     out.rot = lerp(rc, p.goc_cuoi ?? -12, k);
     out.x = lerp(cx, endX, k);
+    // khép dần miệng + bớt má hồng để khung cuối khớp mặt khung đầu
+    const kc = prog(t, p.bat_ra_tu_t, t1);
+    face.mouthOpen = 1 - kc;
+    face.blush = lerp(face.blush ?? 2, 1, kc);
     return out;
   }
   // bật nảy khỏi bát về tư thế nghỉ hơi ngả (lò xo có vọt)
@@ -353,8 +361,11 @@ export const lanDanBang: ActionFn = ({ t, b, start }) => {
   out.rot = -8 * damped(tl, 2.6, 5);
   out.squash = 1 - 0.22 * Math.exp(-6 * tl) * Math.cos(2 * Math.PI * 3 * tl);
   out.skew = 3 * damped(tl, 5, 5);
-  face.expr = "mim";
-  face.look = [0.2, 0];
+  // chạm đất là chuyển ngay sang giả vờ (cười gượng, ngó lên), không kéo mặt nín thở
+  face.expr = "gia-vo-khong-sao";
+  face.mouth = "guong";
+  face.look = [0.3, -1];
+  face.turn = 0.2;
   void t1;
   return out;
 };
@@ -374,7 +385,7 @@ export const nhunNhay: ActionFn = ({ t, b, start }) => {
   const xx = p.huong === "tai-cho" || !b.to ? start.x : lerp(start.x, toX(b), prog(t, t0, t0 + b.dur));
   const out: CharState = {
     ...restPose(xx),
-    rot: 5 * Math.sin(Math.PI * ph),
+    rot: lerp(start.rot, 6, easeOut(prog(t, t0, t0 + 0.15))) + 4 * Math.sin(Math.PI * ph), // ngả ra sau ~6 độ (ngó trần) + lắc theo nhịp
     y: GROUND - 26 * hop,
     squash: 1 + 0.08 * hop - 0.12 * Math.exp(-f * 18) * (ph >= 1 ? 1 : 0),
     legs: 1,

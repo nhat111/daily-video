@@ -90,8 +90,8 @@ export const PIP_EXPRS: PipExpr[] = [
   "mim",
 ];
 
-type EyeKind = "cham" | "nham-cong" | "lim-dim" | "nham-tit" | "nham-thang";
-type MouthKind = "cong" | "ngoac" | "o" | "mim" | "guong";
+type EyeKind = "cham" | "nham-cong" | "nham-cong-sau" | "lim-dim" | "ngo-tran" | "nham-tit" | "nham-thang";
+type MouthKind = "cong" | "ngoac" | "o" | "mim" | "nin" | "guong";
 
 export type PipFace = {
   expr: PipExpr | string;
@@ -103,6 +103,7 @@ export type PipFace = {
   mouth?: MouthKind; // ghi đè kiểu miệng
   limDim?: boolean; // mắt lim dim (tham số của suong-nham-mat)
   browUp?: number; // nhướng mày thêm 0..1
+  mouthOpen?: number; // 0..1 độ há của miệng ngoác (khép dần để nối loop)
 };
 
 type FaceSpec = {
@@ -125,20 +126,21 @@ const faceSpec = (f: PipFace): FaceSpec => {
     case "hoang":
       return { ...base, eyeR: 27, brow: { tilt: -18, y: -14 }, mouth: "o", smile: 0, mouthW: 12 };
     case "gia-vo-khong-sao":
-      return { ...base, eyes: "lim-dim", brow: { tilt: -6, y: -4 }, mouth: "o", smile: 0, mouthW: 7 };
+      return { ...base, eyes: "ngo-tran", eyeR: 14, brow: { tilt: -6, y: -6 }, mouth: "o", smile: 0, mouthW: 7 };
     case "chet-lang":
       return { ...base, eyeR: 11, brow: { tilt: 0, y: 6 }, mouth: "cong", smile: 0, mouthW: 16 };
     case "suong-nham-mat":
       return {
         ...base,
-        eyes: f.limDim ? "lim-dim" : "nham-cong",
+        eyes: f.limDim ? "nham-cong-sau" : "nham-cong",
         mouth: (f.blush ?? 1) >= 2 && !f.limDim ? "ngoac" : "cong",
         smile: 1,
         mouthW: 22,
         blush: 1,
       };
     case "mim":
-      return { ...base, eyeR: 13, brow: { tilt: 11, y: 4 }, mouth: "mim", smile: 0, mouthW: 13 };
+      // "nín thở": mắt mở to nhìn chằm chằm, mày nhướng ở giữa kiểu lo âu, má phồng, miệng nét ngang ngắn
+      return { ...base, eyeR: 17, brow: { tilt: -13, y: -8 }, mouth: "nin", smile: 0, mouthW: 10 };
     default:
       return base;
   }
@@ -150,6 +152,21 @@ const Eye: React.FC<{ kind: EyeKind; r: number; lx: number; ly: number; side: 1 
   const sw = 7;
   if (kind === "nham-cong")
     return <path d={`M ${-14} 4 Q 0 -13 14 4`} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
+  if (kind === "nham-cong-sau")
+    // nhắm cong sâu hơn (sướng tê): vòm cao, rộng
+    return <path d="M -17 7 Q 0 -22 17 7" fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
+  if (kind === "ngo-tran") {
+    // giả vờ ngó trần: con ngươi đẩy lên sát mí trên, mí phẳng cắt đỉnh chấm mắt
+    const h = r * 0.35;
+    const a = Math.sqrt(r * r - h * h);
+    return (
+      <g transform={`translate(${ox * 0.5} ${oy})`}>
+        <path d={`M ${-a} ${-h} A ${r} ${r} 0 1 0 ${a} ${-h} Z`} fill={INK} />
+        <circle cx={-r * 0.35} cy={r * 0.1} r={r * 0.28} fill="#FFFFFF" />
+        <path d={`M ${-r - 5} ${-h - 1} Q 0 ${-h - 6} ${r + 5} ${-h - 1}`} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />
+      </g>
+    );
+  }
   if (kind === "nham-thang")
     return <path d="M -13 0 L 13 0" fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
   if (kind === "nham-tit")
@@ -181,13 +198,27 @@ const Eye: React.FC<{ kind: EyeKind; r: number; lx: number; ly: number; side: 1 
   );
 };
 
-const Mouth: React.FC<{ kind: MouthKind; smile: number; w: number }> = ({ kind, smile, w }) => {
+const Mouth: React.FC<{ kind: MouthKind; smile: number; w: number; open?: number }> = ({ kind, smile, w, open = 1 }) => {
   const sw = 7;
+  if (kind === "ngoac" && open < 0.3)
+    // khép gần hết: thành nét cười cong (khớp khung đầu loop)
+    return <path d={`M ${-w} 0 Q 0 ${w * 0.9} ${w} 0`} fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round" />;
   if (kind === "ngoac")
     return (
       <g>
-        <path d={`M ${-w} -2 Q 0 ${w * 1.7} ${w} -2 Z`} fill="#6B2A2A" stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
-        <path d={`M ${-w * 0.45} ${w * 0.55} Q 0 ${w * 0.2} ${w * 0.45} ${w * 0.55} Q 0 ${w * 0.85} ${-w * 0.45} ${w * 0.55} Z`} fill="#E8776A" />
+        <path d={`M ${-w} -2 Q 0 ${w * (0.9 + 0.8 * open)} ${w} -2 Z`} fill="#6B2A2A" stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+        {open > 0.6 && (
+          <path d={`M ${-w * 0.45} ${w * 0.55} Q 0 ${w * 0.2} ${w * 0.45} ${w * 0.55} Q 0 ${w * 0.85} ${-w * 0.45} ${w * 0.55} Z`} fill="#E8776A" />
+        )}
+      </g>
+    );
+  if (kind === "nin")
+    // nín thở: nét ngang ngắn + hai má phồng hai bên
+    return (
+      <g fill="none" stroke={INK} strokeWidth={sw} strokeLinecap="round">
+        <path d={`M ${-w} 0 L ${w} 0`} />
+        <path d={`M ${w + 9} -11 Q ${w + 21} 0 ${w + 9} 11`} strokeWidth={6} />
+        <path d={`M ${-w - 9} -11 Q ${-w - 21} 0 ${-w - 9} 11`} strokeWidth={6} />
       </g>
     );
   if (kind === "o") return <ellipse rx={w} ry={w * 1.15} fill="#6B2A2A" stroke={INK} strokeWidth={6} />;
@@ -219,10 +250,11 @@ export type PipProps = {
   legPhase?: number; // pha bước chân
   sweat?: { k: number; fall: number } | null; // giọt mồ hôi: k trượt 0..1, fall rơi 0..1
   heat?: number; // 0..1 nóng ửng (dự phòng cho tập sau)
+  rung?: number; // 0..1 nét rung quanh thân (rung thạch sau cú keng)
 };
 
 // Pip vẽ trong hệ toạ độ cục bộ; đặt vị trí/xoay bằng <g transform> bên ngoài.
-export const Pip: React.FC<PipProps> = ({ face, squash = 1, stretchX, skew = 0, crack = 0, band = true, legs = 0, legPhase = 0, sweat = null, heat = 0 }) => {
+export const Pip: React.FC<PipProps> = ({ face, squash = 1, stretchX, skew = 0, crack = 0, band = true, legs = 0, legPhase = 0, sweat = null, heat = 0, rung = 0 }) => {
   const spec = faceSpec(face);
   const sx = stretchX ?? 1 / Math.pow(squash, 0.7);
   const turn = face.turn ?? 0;
@@ -255,6 +287,19 @@ export const Pip: React.FC<PipProps> = ({ face, squash = 1, stretchX, skew = 0, 
             <path d={EGG_PATH} />
           </clipPath>
         </defs>
+        {/* nét rung hai bên thân */}
+        {rung > 0.05 && (
+          <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" opacity={Math.min(1, rung * 1.3)}>
+            {[-1, 1].map((sd) =>
+              [0, 1].map((i) => (
+                <path
+                  key={`${sd}-${i}`}
+                  d={`M ${sd * (112 + i * 18)} ${-150 + i * 10} Q ${sd * (124 + i * 18)} ${-120 + i * 10} ${sd * (112 + i * 18)} ${-90 + i * 10}`}
+                />
+              ))
+            )}
+          </g>
+        )}
         {/* băng ở gáy nằm SAU thân: chỉ ló một góc ra ngoài viền */}
         {band && (
           <g
@@ -274,7 +319,7 @@ export const Pip: React.FC<PipProps> = ({ face, squash = 1, stretchX, skew = 0, 
         )}
         {/* má hồng */}
         {blush > 0 && (
-          <g opacity={blush >= 2 ? 0.95 : 0.7}>
+          <g opacity={Math.min(0.95, 0.45 + 0.25 * blush)}>
             <ellipse cx={fcx - eyeGap - 6} cy={fcy + 26} rx={14 + blush * 2} ry={8 + blush} fill={BLUSH} />
             <ellipse cx={fcx + eyeGap + 6} cy={fcy + 26} rx={14 + blush * 2} ry={8 + blush} fill={BLUSH} />
           </g>
@@ -299,7 +344,7 @@ export const Pip: React.FC<PipProps> = ({ face, squash = 1, stretchX, skew = 0, 
         )}
         {/* miệng */}
         <g transform={`translate(${fcx + 2 + lx * 3} ${fcy + 36})`}>
-          <Mouth kind={mouth} smile={smile} w={spec.mouthW} />
+          <Mouth kind={mouth} smile={smile} w={spec.mouthW} open={face.mouthOpen ?? 1} />
         </g>
         {/* giọt mồ hôi trượt trên má phải rồi rơi */}
         {sweat && sweat.fall < 1 && (

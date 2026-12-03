@@ -204,29 +204,43 @@ export const shineAt = (ep: EpisodeData, t: number): number | null => {
   return lerp(-1, 1.2, ph / 0.6);
 };
 
-export const sparkleAt = (ep: EpisodeData, t: number) => {
-  let s = 0;
+// Tia lóe: chỉ ở lần Pip quay sang nhìn bát giữa beat (keyframe trùng đầu beat là nhìn nối tiếp, không lóe).
+// Lần lóe sau nhỏ hơn 30%. Beat đang cắt cận thì lóe ở mép trên BÊN TRÁI bát cho nằm trong khung.
+export type Sparkle = { k: number; left: boolean };
+export const sparkleAt = (ep: EpisodeData, t: number): Sparkle => {
+  let out: Sparkle = { k: 0, left: false };
+  let n = 0;
   for (const b of ep.beats) {
     if (b.action !== "dao-mat" || !b.fx.includes("lap-lanh-bat")) continue;
     for (const [tk, ten] of (b.params?.keyframes ?? []) as [number, string][]) {
-      if (ten !== "nhin-bat-phai") continue;
-      const tau = t - (tk + 0.1);
-      if (tau >= 0 && tau < 0.4) s = Math.max(s, Math.sin((Math.PI * tau) / 0.4) * (tau < 0.1 ? 1.2 : 1));
+      if (ten !== "nhin-bat-phai" || tk <= b.t + 0.05) continue;
+      const size = n === 0 ? 1 : 0.7;
+      n++;
+      // bật lên trong 0.1s sau khi nhìn (đỉnh đúng tk + 0.1), tắt dần tới tk + 0.4
+      const tau = t - tk;
+      if (tau >= 0 && tau < 0.4) {
+        const k = (tau < 0.1 ? 1.2 * (tau / 0.1) : 1.2 * (1 - (tau - 0.1) / 0.3)) * size;
+        if (k > out.k) out = { k, left: /^cat-can-/.test(b.camera) };
+      }
     }
   }
-  return s;
+  return out;
 };
 
 // ---------- Camera ----------
 // tinh | rung-nhe | cat-can-<z>x (cắt cận, tâm params.camera_tam hoặc mặc định) | cat-rong
-export const CAM_CAN_TAM: [number, number] = [560, 1050];
+// Khung mặc định (tinh, rung-nhe, cat-rong): phóng 1.45 quanh vùng mặt bếp (khung dọc thấy x 203–947, y 428–1752).
+// Cận cat-can-<z>x: tâm params.camera_tam hoặc CAM_CAN_TAM. Kích thước nhân vật trong bible là toạ độ thế giới.
+export const CAM_RONG = { zoom: 1.45, c: [575, 1090] as [number, number] };
+export const CAM_CAN_TAM: [number, number] = [480, 1080];
 export const cameraAt = (ep: EpisodeData, t: number) => {
   const b = ep.beats[beatIndexAt(ep, t)];
-  let zoom = 1;
-  let cx = 540;
-  let cy = 960;
+  let zoom = CAM_RONG.zoom;
+  let [cx, cy] = CAM_RONG.c;
+  let can = false;
   const m = /^cat-can-([\d.]+)x$/.exec(b.camera);
   if (m) {
+    can = true;
     zoom = Number(m[1]);
     [cx, cy] = b.params?.camera_tam ?? CAM_CAN_TAM;
   }
@@ -241,7 +255,7 @@ export const cameraAt = (ep: EpisodeData, t: number) => {
       dy = Math.cos(tau * 120) * 8 * k;
     }
   }
-  return { zoom, cx, cy, dx, dy };
+  return { zoom, cx, cy, dx, dy, can };
 };
 
 export const frameToT = (f: number) => f / FPS;

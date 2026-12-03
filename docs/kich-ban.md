@@ -52,6 +52,9 @@ Tên dùng trong beat phải có trong danh sách này; cần tên mới thì gh
 - **expr** (Pip): `binh-thuong`, `to-mo`, `hon-ho`, `hoang`, `gia-vo-khong-sao`, `chet-lang`, `suong-nham-mat`, `mim`.
 - **props** (`props/`): `bat-inox`, `bang-ca-nhan`, `vet-nut`. Đạo cụ xuất hiện ở bất kỳ beat nào thì có mặt suốt tập (không biến mất giữa chừng).
 - **fx** (`fx.tsx`): `song-keng`, `rung-thach`, `bat-rung`, `bui-nang`, `lap-lanh-bat`, `dung-hinh` (thế giới đứng hình), `giot-mo-hoi`, `rung-camera`, `zoom-punch`, `duong-toc-do`, `hoi-nong`, `sao-xoay`, `khoi`. Tham số riêng của fx ghi trong `params["<tên-fx>"]`, ví dụ `"song-keng": {"so_vong": 2, "do_day": "vua"}`, `"bat-rung": {"bien_do": 1, "nay_px": 0}`; không ghi thì suy từ `rung_thach`.
-- **camera**: `tinh`, `rung-nhe`, `cat-can-<z>x` (tâm `params.camera_tam`, mặc định [560,1050]), `cat-rong`.
+- **camera** (toạ độ thế giới 1080x1920; `pos`/`to` vẫn viết theo toạ độ này):
+  - `tinh`, `rung-nhe` (rung sau `t_cham`), `cat-rong`: khung mặc định, zoom 1.45, tâm (575,1090), thấy x 203–947, y 428–1752. Vùng an toàn dọc (220 trên, 250 dưới màn hình) tương ứng thế giới y ~580–1580.
+  - `cat-can-<z>x`: cắt cận, tâm `params.camera_tam` (mặc định [480,1080]). Ví dụ `cat-can-2.3x` thấy x 245–715, y 663–1497.
+  - Bản ngang 1920x1080: khung rộng tỉ lệ 1.0 tâm (660,868) để thấy cửa sổ; khung cận giữ tỉ lệ cận/rộng như bản dọc.
 - **bg** (`backgrounds/`): `bep-ngay`.
 - **sfx**: phòng âm thanh đặt chính xác theo frame trong `public/sfx/cues-<id>.json` (ưu tiên). Không có cue thì Episode tự suy từ trường `sfx` của beat: `t_<tên>` trong params nếu có, không thì theo `t_cham`/`t_de_bang`/`t_bung`/keyframes, mặc định là đầu beat. `cat-am-nen`, `im-lang` là lệnh cắt nền; `"sfx": []` = im lặng.

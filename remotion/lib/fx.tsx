@@ -31,11 +31,20 @@ export const SongKeng: React.FC<{ hits: Hit[]; t: number }> = ({ hits, t }) => (
         const age = t - h.t - i * 0.09;
         if (age < 0 || age > h.life) return null;
         const r = 34 + h.speed * age;
-        const o = 1 - Math.pow(age / h.life, 2);
-        const w = h.width * (1 - 0.4 * (age / h.life));
+        let o: number;
+        let w: number;
+        if (h.kind === "khe") {
+          // sóng tink: giữ dày và rõ ~1s (nối sang khung đầu với độ đục ~70%), rồi tắt trong 0.4s cuối
+          const hold = h.life - 0.4;
+          o = age < hold ? 1 - 0.3 * (age / hold) : 0.7 * (1 - (age - hold) / 0.4);
+          w = Math.max(10, h.width * (1 - 0.45 * (age / hold)));
+        } else {
+          o = 1 - Math.pow(age / h.life, 2);
+          w = h.width * (1 - 0.4 * (age / h.life));
+        }
         return (
           <g key={`${hi}-${i}`} opacity={o}>
-            <circle cx={h.x} cy={h.y} r={r} stroke={INK} strokeWidth={w + 8} />
+            <circle cx={h.x} cy={h.y} r={r} stroke={INK} strokeWidth={w + 6} />
             <circle cx={h.x} cy={h.y} r={r} stroke="#FFFFFF" strokeWidth={w} />
           </g>
         );

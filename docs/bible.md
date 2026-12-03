@@ -6,6 +6,7 @@
 - Mắt: hai chấm đen tròn + 1 chấm trắng phản sáng. Biểu cảm chủ yếu qua mắt, lông mày (một nét), miệng (một nét) và co giãn thân (squash & stretch).
 - Bảng màu bếp: tường kem `#FFF4DE`, gạch ốp xanh mint `#BFE8D6`, mặt bếp gỗ `#D9A066`, bóng đổ `#00000022`.
 - Chuyển động: spring nảy, phóng đại; ngã thì bẹp rồi bung lại; không có vết thương.
+- Kích thước nhân vật trong bible (vd Pip cao ~260px) là toạ độ thế giới của khung dọc 1080x1920, không phải kích thước trên màn hình. Camera mặc định của khung dọc phóng 1.45 quanh mặt bếp (tâm (575,1090), thấy x 203–947, y 428–1752), nên trên màn hình Pip cao ~377px. Cận mặc định: 2.3x tâm (480,1080).
 
 ## Nhân vật
 

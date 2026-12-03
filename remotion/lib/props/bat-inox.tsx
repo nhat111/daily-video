@@ -9,9 +9,10 @@ const INK = "#1E1A18";
 export type BatProps = {
   shine?: number | null; // -1..1 vị trí vệt sáng lướt ngang thân bát (null = không có)
   sparkle?: number; // 0..1 độ lớn tia lóe hình sao
+  sparkleLeft?: boolean; // lóe ở mép trên bên trái (khi cắt cận)
 };
 
-export const BatInox: React.FC<BatProps> = ({ shine = null, sparkle = 0 }) => {
+export const BatInox: React.FC<BatProps> = ({ shine = null, sparkle = 0, sparkleLeft = false }) => {
   const body = `M ${-BAT_RX} ${-BAT_H} C ${-BAT_RX} -60 -112 -12 -82 -12 L 82 -12 C 112 -12 ${BAT_RX} -60 ${BAT_RX} ${-BAT_H} Z`;
   return (
     <g>
@@ -43,7 +44,7 @@ export const BatInox: React.FC<BatProps> = ({ shine = null, sparkle = 0 }) => {
       <path d={`M ${-BAT_RX + 40} ${-BAT_H - 14} Q -60 ${-BAT_H - 24} -20 ${-BAT_H - 25}`} fill="none" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" />
       {/* tia lóe hình sao 4 cánh ở mép trên phải */}
       {sparkle > 0.01 && (
-        <g transform={`translate(${BAT_RX - 56} ${-BAT_H - 6}) scale(${sparkle}) rotate(${sparkle * 25})`}>
+        <g transform={`translate(${sparkleLeft ? -110 : BAT_RX - 56} ${sparkleLeft ? -BAT_H - 30 : -BAT_H - 6}) scale(${sparkle}) rotate(${sparkle * 25})`}>
           <path d="M 0 -58 Q 8 -8 58 0 Q 8 8 0 58 Q -8 8 -58 0 Q -8 -8 0 -58 Z" fill="#FFFFFF" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         </g>
       )}

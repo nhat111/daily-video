@@ -254,12 +254,12 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
         <g transform={`translate(${width / 2 + mc.dx} ${height / 2 + mc.dy}) scale(${mc.z}) translate(${-width / 2} ${-height / 2}) translate(540 1250) scale(1.1) translate(-540 -1250)`}>
           {/* tường kem + gạch ốp be (subway) */}
           <rect x={-200} y={-200} width={1480} height={2400} fill="#F2E6D2" />
-          <rect x={-200} y={960} width={1480} height={560} fill="#EBDCC4" />
+          <rect x={-200} y={960} width={1480} height={560} fill="#CDE2D8" />
           {Array.from({ length: 6 }).map((_, r) => (
             <g key={r}>
-              <line x1={-200} x2={1280} y1={960 + r * 70} y2={960 + r * 70} stroke="#DCCAAE" strokeWidth={5} />
+              <line x1={-200} x2={1280} y1={960 + r * 70} y2={960 + r * 70} stroke="#B3CFC2" strokeWidth={5} />
               {Array.from({ length: 10 }).map((_, c) => (
-                <line key={c} x1={c * 160 + (r % 2 ? 80 : 0) - 80} x2={c * 160 + (r % 2 ? 80 : 0) - 80} y1={960 + r * 70} y2={1030 + r * 70} stroke="#DCCAAE" strokeWidth={5} />
+                <line key={c} x1={c * 160 + (r % 2 ? 80 : 0) - 80} x2={c * 160 + (r % 2 ? 80 : 0) - 80} y1={960 + r * 70} y2={1030 + r * 70} stroke="#B3CFC2" strokeWidth={5} />
               ))}
             </g>
           ))}
@@ -333,9 +333,9 @@ export const Ngam: React.FC<EpisodeProps> = (props) => {
           </g>
 
           {/* bồn đá/sứ kem lõm xuống mặt bàn */}
-          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#E8DCC8" />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#E7DAC3" />
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={46} rx={20} fill="#E8DCC8" opacity={0.7} />
+          <rect x={150} y={1000} width={780} height={500} rx={36} fill="#9FB1C2" />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={20} fill="#DCE5EC" />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={46} rx={20} fill="#B9C7D4" opacity={0.8} />
           <circle cx={540} cy={BY1 - 22} r={26} fill="#C9A365" />
           <circle cx={540} cy={BY1 - 22} r={16} fill="#9C7B45" />
 
